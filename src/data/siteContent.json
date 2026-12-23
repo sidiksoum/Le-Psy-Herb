@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T09:00:00.000Z",
+  "updatedAt": "2026-12-23T10:16:24.301Z",
   "cabinet": {
     "name": "Le Psy Herb",
     "brandPrefix": "Le Psy",
@@ -253,7 +253,11 @@
       "publicCible": "Adultes, cadres et salariés d'entreprises, particuliers nécessitant une prise en charge à domicile.",
       "deroulement": "Premier entretien d'analyse de la demande, définition des axes de travail et cadrage de la fréquence des séances.",
       "duree": "45 à 60 minutes",
-      "lieux": ["Cabinet Riviera 3", "Entreprise", "À domicile / Privé"],
+      "lieux": [
+        "Cabinet Riviera 3",
+        "Entreprise",
+        "À domicile / Privé"
+      ],
       "iconName": "Building2",
       "tag": "Polyvalent",
       "badgeColor": "bg-psy-paleSky text-psy-blue",
@@ -268,7 +272,10 @@
       "publicCible": "Toute personne traversant une période d'impasse, de tristesse ou de questionnement.",
       "deroulement": "Dialogue ouvert, reformulation empathique et identification des leviers d'action immédiats.",
       "duree": "45 à 60 minutes",
-      "lieux": ["Cabinet Riviera 3", "Téléconsultation"],
+      "lieux": [
+        "Cabinet Riviera 3",
+        "Téléconsultation"
+      ],
       "iconName": "MessageCircleHeart",
       "tag": "Essentiel",
       "badgeColor": "bg-emerald-100 text-psy-action",
@@ -283,7 +290,11 @@
       "publicCible": "Personnes en surcharge mentale, victimes d'accidents ou de stress aigu, soignants et secouristes.",
       "deroulement": "Accueil bienveillant de la parole brute, décharge des affects douloureux et techniques d'ancrage somatique.",
       "duree": "50 minutes",
-      "lieux": ["Cabinet Riviera 3", "En entreprise", "Urgences"],
+      "lieux": [
+        "Cabinet Riviera 3",
+        "En entreprise",
+        "Urgences"
+      ],
       "iconName": "Wind",
       "tag": "Décompression",
       "badgeColor": "bg-psy-mintSoft text-psy-action",
@@ -298,7 +309,9 @@
       "publicCible": "Enfants (difficultés scolaires, agitation), adolescents, adultes en quête de diagnostic.",
       "deroulement": "2 à 3 séances de passation de tests d'évaluation suivies d'une séance de restitution avec rapport officiel.",
       "duree": "3 séances complètes",
-      "lieux": ["Cabinet Riviera 3"],
+      "lieux": [
+        "Cabinet Riviera 3"
+      ],
       "iconName": "ClipboardCheck",
       "tag": "Diagnostic",
       "badgeColor": "bg-psy-paleSky text-psy-navy",
@@ -313,7 +326,10 @@
       "publicCible": "Enfants, adolescents et adultes nécessitant un soutien régulier dans le temps.",
       "deroulement": "Séances hebdomadaires ou bimensuelles avec objectifs convenus d'un commun accord.",
       "duree": "45 minutes / séance",
-      "lieux": ["Cabinet Riviera 3", "À distance"],
+      "lieux": [
+        "Cabinet Riviera 3",
+        "À distance"
+      ],
       "iconName": "TrendingUp",
       "tag": "Continuité",
       "badgeColor": "bg-emerald-50 text-emerald-800",
@@ -328,7 +344,11 @@
       "publicCible": "Enfants et adultes polyhandicapés, fratries, parents et équipes d'accompagnement.",
       "deroulement": "Approche sensorielle, communication alternative et entretiens de décharge pour les aidants.",
       "duree": "Séance sur-mesure",
-      "lieux": ["Cabinet Riviera 3", "À domicile", "Structures spécialisées"],
+      "lieux": [
+        "Cabinet Riviera 3",
+        "À domicile",
+        "Structures spécialisées"
+      ],
       "iconName": "Accessibility",
       "tag": "Spécialisé",
       "badgeColor": "bg-amber-50 text-amber-800",
@@ -343,7 +363,11 @@
       "publicCible": "Patients atteints de pathologies lourdes (cancer, insuffisances organiques, etc.) et leurs familles.",
       "deroulement": "Entretiens de soutien au chevet du patient ou en cabinet, accompagnement au deuil.",
       "duree": "Selon tolérance du patient",
-      "lieux": ["À domicile", "Établissements de santé", "Cabinet"],
+      "lieux": [
+        "À domicile",
+        "Établissements de santé",
+        "Cabinet"
+      ],
       "iconName": "HeartPulse",
       "tag": "Humanité",
       "badgeColor": "bg-rose-50 text-rose-800",
@@ -358,7 +382,9 @@
       "publicCible": "Toute personne souffrant de difficultés psychologiques répétitives.",
       "deroulement": "Cadre confidentiel strict, régularité des séances, exploration des causes et mise en place de nouvelles stratégies.",
       "duree": "50 min (individuel) / 90 min (groupe)",
-      "lieux": ["Cabinet Riviera 3"],
+      "lieux": [
+        "Cabinet Riviera 3"
+      ],
       "iconName": "Users",
       "tag": "Profondeur",
       "badgeColor": "bg-psy-paleSky text-psy-blue",
@@ -373,7 +399,9 @@
       "publicCible": "Couples en crise ou en questionnement, parents d'enfants et d'adolescents.",
       "deroulement": "Médiation guidée, exercices de communication non-violente et protocoles éducatifs concrets.",
       "duree": "60 à 75 minutes",
-      "lieux": ["Cabinet Riviera 3"],
+      "lieux": [
+        "Cabinet Riviera 3"
+      ],
       "iconName": "HeartHandshake",
       "tag": "Famille et couple",
       "badgeColor": "bg-psy-mintSoft text-psy-action",
@@ -541,7 +569,7 @@
   "breathing": {
     "badge": "Outil thérapeutique psycho-corporel",
     "title": "Cohérence cardiaque et régulation vague",
-    "subtitle": "5 secondes d'inspiration, 5 secondes d'expiration. En 3 minutes, votre rythme cardiaque s'harmonise et votre stress diminue naturellement.",
+    "subtitle": "5 secondes d'inspiration, 5 secondes d'expiration. En 2 minutes, votre rythme cardiaque s'harmonise et votre stress diminue naturellement.",
     "inspireSeconds": 5,
     "expireSeconds": 5,
     "inspireLabel": "Inspirez",
