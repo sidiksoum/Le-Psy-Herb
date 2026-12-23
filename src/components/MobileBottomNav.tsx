@@ -7,6 +7,7 @@ import {
   BookOpen,
   MapPin
 } from 'lucide-react';
+import { useSiteContent } from '../context/ContentContext';
 
 interface MobileBottomNavProps {
   currentPage: string;
@@ -24,31 +25,34 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   currentPage,
   onNavigate,
 }) => {
+  const { content } = useSiteContent();
+  const { navigation, prestations } = content;
+
   const tabs: NavTabItem[] = [
     {
       id: 'home',
-      label: 'Accueil',
+      label: navigation.mobileLabels.home,
       icon: <Home className="w-7 h-7" strokeWidth={2.2} />,
     },
     {
       id: 'cabinet',
-      label: 'Cabinet',
+      label: navigation.mobileLabels.cabinet,
       icon: <Building className="w-7 h-7" strokeWidth={2.2} />,
     },
     {
       id: 'prestations',
-      label: 'Prestations',
+      label: navigation.mobileLabels.prestations,
       icon: <Sparkles className="w-7 h-7" strokeWidth={2.2} />,
-      badge: '9',
+      badge: String(prestations.length),
     },
     {
       id: 'astuces',
-      label: 'Astuces',
+      label: navigation.mobileLabels.astuces,
       icon: <BookOpen className="w-7 h-7" strokeWidth={2.2} />,
     },
     {
       id: 'contact',
-      label: 'Contact',
+      label: navigation.mobileLabels.contact,
       icon: <MapPin className="w-7 h-7" strokeWidth={2.2} />,
     },
   ];

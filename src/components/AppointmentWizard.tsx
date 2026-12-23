@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, CheckCircle2, User, Phone, MessageCircle, Send, Sparkles, Building, Home, Briefcase, Mail, ExternalLink, ArrowLeft } from 'lucide-react';
-import { PRESTATIONS_DATA } from '../data/psyHerbData';
+import { useSiteContent } from '../context/ContentContext';
+import { buildWhatsAppUrl } from '../types/siteContent';
 import { DecorativeMotifs } from './DecorativeMotifs';
 
 interface AppointmentWizardProps {
@@ -12,11 +13,17 @@ interface AppointmentWizardProps {
 export const AppointmentWizard: React.FC<AppointmentWizardProps> = ({
   initialPrestation = '',
 }) => {
+  const { content } = useSiteContent();
+  const { prestations, cabinet, rendezVous } = content;
+  const availableSlots = rendezVous.slots.length > 0 ? rendezVous.slots : ['Matin (08h00 – 12h00)'];
+
   const [currentStep, setCurrentStep] = useState<number>(1);
-  const [selectedPrestation, setSelectedPrestation] = useState<string>(initialPrestation || PRESTATIONS_DATA[0].title);
+  const [selectedPrestation, setSelectedPrestation] = useState<string>(
+    initialPrestation || prestations[0]?.title || ''
+  );
   const [selectedLocation, setSelectedLocation] = useState<'Cabinet' | 'Entreprise' | 'En privé'>('Cabinet');
   const [selectedDate, setSelectedDate] = useState<string>('');
-  const [selectedSlot, setSelectedSlot] = useState<'Matin (08h - 12h)' | 'Après-midi (14h - 17h)' | 'Fin de journée (17h - 19h)'>('Matin (08h - 12h)');
+  const [selectedSlot, setSelectedSlot] = useState<string>(availableSlots[0]);
   const [fullName, setFullName] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
   const [email, setEmail] = useState<string>('');
@@ -58,18 +65,18 @@ export const AppointmentWizard: React.FC<AppointmentWizardProps> = ({
   };
 
   const generateWhatsAppConfirmationLink = () => {
-    const message = `Bonjour Dr. KONE (Cabinet Le Psy Herb),\nJe souhaite confirmer ma demande de rendez-vous en ligne :\n\n• Prestation : ${selectedPrestation}\n• Lieu : ${selectedLocation}\n• Date souhaitée : ${selectedDate}\n• Créneau : ${selectedSlot}\n• Nom : ${fullName}\n• Téléphone : ${phone}${email ? `\n• E-mail : ${email}` : ''}${notes ? `\n• Précision : ${notes}` : ''}\n\nMerci de me recontacter pour la validation.`;
-    return `https://wa.me/2250777285102?text=${encodeURIComponent(message)}`;
+    const message = `Bonjour Dr. KONE (Cabinet ${cabinet.name}),\nJe souhaite confirmer ma demande de rendez-vous en ligne :\n\n• Prestation : ${selectedPrestation}\n• Lieu : ${selectedLocation}\n• Date souhaitée : ${selectedDate}\n• Créneau : ${selectedSlot}\n• Nom : ${fullName}\n• Téléphone : ${phone}${email ? `\n• E-mail : ${email}` : ''}${notes ? `\n• Précision : ${notes}` : ''}\n\nMerci de me recontacter pour la validation.`;
+    return buildWhatsAppUrl(cabinet, message);
   };
 
   const generateEmailConfirmationLink = () => {
     const subject = `Demande de rendez-vous : ${selectedPrestation} - ${fullName}`;
-    const body = `Bonjour Dr. KONE Sionfolo Mohamed,
+    const body = `Bonjour ${cabinet.praticien.nom},
 
-Je souhaite solliciter une prise de rendez-vous au cabinet Le Psy Herb selon les informations suivantes :
+Je souhaite solliciter une prise de rendez-vous au cabinet ${cabinet.name} selon les informations suivantes :
 
 • Prestation : ${selectedPrestation}
-• Lieu de consultation : ${selectedLocation} (Cocody Riviera 3)
+• Lieu de consultation : ${selectedLocation} (${cabinet.adresse})
 • Date souhaitée : ${selectedDate}
 • Créneau horaire : ${selectedSlot}
 
@@ -81,7 +88,7 @@ Merci de me confirmer la disponibilité de ce créneau ainsi que les modalités 
 
 Bien cordialement,
 ${fullName}`;
-    return `mailto:sionfolok@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${cabinet.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const steps = [
@@ -102,13 +109,13 @@ ${fullName}`;
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-[#059669] mb-3 shadow-sm border border-emerald-200">
             <Calendar className="w-3.5 h-3.5 text-[#059669]" />
-            <span>Prise de rendez-vous simplifiée</span>
+            <span>{rendezVous.wizardBadge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-[#0D1B3E] tracking-tight">
-            Demande de rendez-vous en 4 étapes
+            {rendezVous.wizardTitle}
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#1E293B] font-medium leading-relaxed">
-            Planifiez votre consultation en quelques clics. Recevez un accusé immédiat par WhatsApp ou e-mail, puis un appel de confirmation personnalisé.
+            {rendezVous.wizardSubtitle}
           </p>
         </div>
 
@@ -168,7 +175,7 @@ ${fullName}`;
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-80 overflow-y-auto pr-1">
-                    {PRESTATIONS_DATA.map((p) => {
+                    {prestations.map((p) => {
                       const isSelected = selectedPrestation === p.title;
                       return (
                         <div
@@ -229,9 +236,9 @@ ${fullName}`;
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {[
-                        { id: 'Cabinet', label: 'Au cabinet (Riviera 3)', desc: 'Cadre calme et intime', icon: <Building className="w-4 h-4" /> },
-                        { id: 'Entreprise', label: 'En entreprise', desc: 'Gestion du personnel / stress', icon: <Briefcase className="w-4 h-4" /> },
-                        { id: 'En privé', label: 'En privé / domicile', desc: 'Déplacement adapté', icon: <Home className="w-4 h-4" /> }
+                        { id: 'Cabinet', label: rendezVous.locations.cabinetTitle, desc: rendezVous.locations.cabinetDesc, icon: <Building className="w-4 h-4" /> },
+                        { id: 'Entreprise', label: rendezVous.locations.entrepriseTitle, desc: rendezVous.locations.entrepriseDesc, icon: <Briefcase className="w-4 h-4" /> },
+                        { id: 'En privé', label: rendezVous.locations.priveTitle, desc: rendezVous.locations.priveDesc, icon: <Home className="w-4 h-4" /> }
                       ].map((item) => (
                         <button
                           type="button"
@@ -273,12 +280,14 @@ ${fullName}`;
                       </label>
                       <select
                         value={selectedSlot}
-                        onChange={(e) => setSelectedSlot(e.target.value as any)}
+                        onChange={(e) => setSelectedSlot(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white text-xs sm:text-sm font-semibold text-[#0D1B3E] focus:outline-none focus:border-[#059669]"
                       >
-                        <option value="Matin (08h - 12h)">Matin (08h00 – 12h00)</option>
-                        <option value="Après-midi (14h - 17h)">Après-midi (14h00 – 17h00)</option>
-                        <option value="Fin de journée (17h - 19h)">Fin de journée (17h00 – 19h00)</option>
+                        {availableSlots.map((slot) => (
+                          <option key={slot} value={slot}>
+                            {slot}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </div>
@@ -427,7 +436,7 @@ ${fullName}`;
                       Votre demande est prête !
                     </h3>
                     <p className="text-xs sm:text-sm text-[#334155] max-w-lg mx-auto leading-relaxed">
-                      Merci <strong>{fullName}</strong>. Pour finaliser et transmettre votre dossier au <strong>Dr. KONE Sionfolo Mohamed</strong>, choisissez votre canal d'envoi préféré ci-dessous :
+                      Merci <strong>{fullName}</strong>. Pour finaliser et transmettre votre dossier au <strong>{cabinet.praticien.nom}</strong>, choisissez votre canal d'envoi préféré ci-dessous :
                     </p>
                   </div>
 
@@ -485,7 +494,7 @@ ${fullName}`;
                           Envoyer via WhatsApp
                         </span>
                         <span className="text-[11px] text-white/90 font-medium mt-1">
-                          Discussion directe au +225 07 77 28 51 02
+                          Discussion directe au {cabinet.telephone}
                         </span>
                         <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[10px] font-bold text-white">
                           <span>Ouvrir WhatsApp prérempli</span>
@@ -505,7 +514,7 @@ ${fullName}`;
                           Envoyer par e-mail
                         </span>
                         <span className="text-[11px] text-white/90 font-medium mt-1">
-                          Destinataire : sionfolok@gmail.com
+                          Destinataire : {cabinet.email}
                         </span>
                         <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[10px] font-bold text-[#8EE061]">
                           <span>Ouvrir ma messagerie préremplie</span>

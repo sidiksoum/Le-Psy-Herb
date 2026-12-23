@@ -1,0 +1,571 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-23T09:00:00.000Z",
+  "cabinet": {
+    "name": "Le Psy Herb",
+    "brandPrefix": "Le Psy",
+    "brandAccent": "Herb",
+    "devise": "Le Psy Herb pour vous soulager !",
+    "sousTitre": "Prise en charge psychologique et psychopathologique de l'enfant et de l'adulte",
+    "statut": "Cabinet d'expertise psychologique",
+    "logoUrl": "/logo-psy-herb.png",
+    "brandBadge": "Expertise",
+    "praticien": {
+      "nom": "Dr. KONE Sionfolo Mohamed",
+      "titres": "Chercheur • Psychologue clinicien • Psychopathologue • Psychothérapeute",
+      "description": "Spécialiste de la santé mentale et des thérapies psycho-corporelles à Abidjan, dédié à une écoute empathique, une rigueur scientifique éprouvée et un accompagnement adapté à chaque étape de vie.",
+      "avatarUrl": "https://img.magnific.com/vecteurs-premium/icone-visage-medecin-sexe-masculin-afro-americain-noir-stethoscope_768258-728.jpg",
+      "citation": "Accueillir chaque patient sans aucun jugement, dénouer la souffrance psychique et restaurer le bien-être durable de la personne et de la famille."
+    },
+    "adresse": "Cocody, Riviera 3, Abidjan — Côte d'Ivoire",
+    "telephone": "+225 07 77 28 51 02",
+    "telephoneRaw": "+2250777285102",
+    "whatsappNumber": "2250777285102",
+    "whatsappDefaultMessage": "Bonjour Dr. KONE, je vous contacte depuis le site Le Psy Herb pour une demande d'information ou prise de rendez-vous.",
+    "email": "sionfolok@gmail.com",
+    "horaires": "Lundi au samedi : 08h00 – 19h00 (sur rendez-vous)",
+    "horairesCourt": "Lundi – samedi : 08h – 19h",
+    "statutOuvert": "Cabinet ouvert • Consultations sur rendez-vous",
+    "googleMapsUrl": "https://maps.google.com/?q=Cocody+Riviera+3+Abidjan",
+    "accessDescription": "Le cabinet est situé à Cocody Riviera 3, dans un quartier calme, discret et sécurisé. Accessible facilement en véhicule personnel (stationnement disponible) ou en VTC / Taxi.",
+    "accessLandmark": "Repère : Proche des axes majeurs de la Riviera 3, plan précis transmis par WhatsApp lors de la confirmation du RDV."
+  },
+  "navigation": {
+    "labels": {
+      "home": "Accueil",
+      "cabinet": "Le cabinet",
+      "prestations": "Prestations",
+      "astuces": "Astuces et guides",
+      "contact": "Contact"
+    },
+    "mobileLabels": {
+      "home": "Accueil",
+      "cabinet": "Cabinet",
+      "prestations": "Prestations",
+      "astuces": "Astuces",
+      "contact": "Contact"
+    },
+    "ctaWhatsapp": "WhatsApp",
+    "ctaRdv": "Prendre RDV",
+    "footerCtaBadge": "Cocody, Riviera 3 • Abidjan",
+    "footerCtaTitle": "Besoin d'un accompagnement psychologique ?",
+    "footerCtaDescription": "Dr. KONE Sionfolo Mohamed et son équipe vous accueillent au cabinet ou interviennent en entreprise et en privé.",
+    "footerDescription": "Cabinet d'expertise psychologique dirigé par le Dr. KONE Sionfolo Mohamed. Prise en charge psychologique et psychopathologique de l'enfant et de l'adulte.",
+    "footerPagesTitle": "Pages du site",
+    "footerAccessTitle": "Accès et horaires",
+    "footerEthicsTitle": "Éthique et sécurité",
+    "footerEthicsSubtitle": "Secret médical",
+    "footerEthicsText": "Confidentialité stricte garantie sur toutes vos démarches et consultations.",
+    "footerCopyright": "Cabinet d'expertise psychologique Le Psy Herb. Tous droits réservés.",
+    "footerTagline": "Déontologie clinique • Cocody, Riviera 3"
+  },
+  "heroSlides": [
+    {
+      "id": 1,
+      "tag": "Cabinet d'expertise psychologique",
+      "title": "Le Psy Herb pour vous",
+      "highlight": "soulager !",
+      "subtitle": "Prise en charge psychologique et psychopathologique de l'enfant et de l'adulte à Cocody, Riviera 3. Une écoute bienveillante et des solutions thérapeutiques adaptées.",
+      "bgImage": "https://img.magnific.com/photos-premium/profil-lateral-tete-humaine-cerveau-fond-naturel-theme-blanc-dore_1223942-28294.jpg?semt=ais_hybrid&w=740&q=80",
+      "badgeText": "Écoute et soulagement",
+      "badgeSub": "Enfant, adulte, couple",
+      "ctaPrimaryLabel": "Prendre un rendez-vous",
+      "ctaSecondaryLabel": "WhatsApp direct",
+      "ctaLinkLabel": "Voir les 9 prestations",
+      "ctaLinkPage": "prestations"
+    },
+    {
+      "id": 2,
+      "tag": "Consultation et thérapie clinique",
+      "title": "Retrouvez l'équilibre",
+      "highlight": "intérieur et familial.",
+      "subtitle": "Des consultations en cabinet, en entreprise ou en privé par le Dr. KONE Sionfolo Mohamed. Psychothérapie individuelle, thérapie de couple et coaching parental bienveillant.",
+      "bgImage": "https://img.magnific.com/photos-gratuite/figure-familiale-stethoscope-espace-copie_23-2148488223.jpg?semt=ais_hybrid&w=740&q=80",
+      "badgeText": "Dr. KONE Sionfolo M.",
+      "badgeSub": "Psychologue clinicien",
+      "ctaPrimaryLabel": "Prendre un rendez-vous",
+      "ctaSecondaryLabel": "WhatsApp direct",
+      "ctaLinkLabel": "Découvrir le cabinet",
+      "ctaLinkPage": "cabinet"
+    },
+    {
+      "id": 3,
+      "tag": "Ressources et guides pratiques",
+      "title": "Des clés concrètes pour",
+      "highlight": "mieux vivre au quotidien.",
+      "subtitle": "Fiches téléchargeables, astuces d'éducation positive, soutien aux aidants face aux maladies chroniques et gestion saine des conflits professionnels.",
+      "bgImage": "https://img.magnific.com/photos-premium/illustration-arriere-plan-medical-creee-par-technologie-ia-generative_791818-1017.jpg?semt=ais_hybrid&w=740&q=80",
+      "badgeText": "Guides et outils pratiques",
+      "badgeSub": "Téléchargement libre",
+      "ctaPrimaryLabel": "Prendre un rendez-vous",
+      "ctaSecondaryLabel": "WhatsApp direct",
+      "ctaLinkLabel": "Accéder aux astuces",
+      "ctaLinkPage": "astuces"
+    }
+  ],
+  "videoShowcase": {
+    "badge": "Présentation vidéo",
+    "title": "Découvrez nos services",
+    "titleHighlight": "en quelques instants",
+    "description": "Prenez un moment pour visionner cette courte vidéo de présentation de nos services et découvrir l’accompagnement proposé par le cabinet Le Psy Herb.",
+    "videoUrl": "https://res.cloudinary.com/didcsjie/video/upload/v1798015695/WhatsApp_Video_2026-12-20_at_22.26.24_ykblpa.mp4",
+    "primaryCtaLabel": "Explorer nos 9 prestations",
+    "secondaryCtaLabel": "Prendre un rendez-vous"
+  },
+  "cabinetSection": {
+    "homeBadge": "Cabinet d'expertise psychologique",
+    "homeTitle": "Le cabinet : un visage qui rassure",
+    "homeSubtitle": "Un cadre de consultation confidentiel, chaleureux et rigoureusement encadré par la déontologie clinique à Cocody, Riviera 3.",
+    "homeCtaLabel": "Découvrir la page complète du cabinet et du Dr. KONE",
+    "pillars": [
+      {
+        "title": "Présentation du psychologue",
+        "description": "Praticien-chercheur, psychopathologue et psychothérapeute. Approche intégrative alliant rigueur scientifique et écoute active.",
+        "footerLabel": "Expérience clinique solide",
+        "iconName": "UserCheck"
+      },
+      {
+        "title": "Public accueilli",
+        "description": "Prise en charge de l'enfant (retards, colères, scolarité), de l'adolescent, de l'adulte, du couple et des équipes en entreprise.",
+        "footerLabel": "Enfant, adulte, famille",
+        "iconName": "Users"
+      },
+      {
+        "title": "Lieux d'intervention",
+        "description": "Au cabinet à Cocody Riviera 3, sur site en entreprise pour la gestion de crise, ou consultations privées à domicile.",
+        "footerLabel": "Cabinet, entreprise et privé",
+        "iconName": "MapPin"
+      },
+      {
+        "title": "Confidentialité et éthique",
+        "description": "Engagements stricts, secret professionnel absolu. Aucun motif ni détail médical n'est transmis à des tiers.",
+        "footerLabel": "Déontologie respectée",
+        "iconName": "ShieldCheck"
+      }
+    ],
+    "pageBanner": {
+      "badge": "Expertise clinique et psychopathologie",
+      "title": "Cabinet d'expertise psychologique",
+      "titleHighlight": "Le Psy Herb",
+      "description": "Un lieu d'écoute chaleureux et sécurisant à Cocody Riviera 3, dédié à la prise en charge psychologique et psychopathologique de l'enfant et de l'adulte.",
+      "bgImage": "https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&w=1920&q=80"
+    },
+    "approche": {
+      "title": "Une prise en charge intégrative et humaine",
+      "subtitle": "Le Dr. KONE Sionfolo Mohamed privilégie une approche qui conjugue la rigueur de la psychopathologie clinique et l'écoute psycho-corporelle.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Compréhension globale",
+          "description": "Chaque symptôme (insomnie, anxiété, échec scolaire, conflit de couple) est replacé dans son histoire singulière et familiale."
+        },
+        {
+          "number": "2",
+          "title": "Outils pragmatiques",
+          "description": "Entretiens de ventilation, restructuration cognitive, protocoles de désamorçage de conflits et exercices de respiration vagale."
+        },
+        {
+          "number": "3",
+          "title": "Autonomie durable",
+          "description": "Permettre au patient de développer ses propres ressources de résilience pour éviter la dépendance au suivi psychologique."
+        }
+      ]
+    },
+    "visite": {
+      "title": "Un environnement conçu pour le calme et la sérénité",
+      "subtitle": "Situé dans le quartier résidentiel et paisible de Cocody Riviera 3, notre cabinet offre un cocon préservé de l'agitation d'Abidjan.",
+      "image": "https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&w=800&q=80",
+      "points": [
+        {
+          "title": "Discrétion et acoustique isolée",
+          "description": "Une salle de consultation insonorisée pour garantir la liberté totale de parole."
+        },
+        {
+          "title": "Espace adapté aux enfants",
+          "description": "Coin dessin, jeux symboliques et supports d'expression ludiques."
+        },
+        {
+          "title": "Stationnement aisé",
+          "description": "Facilité d'accès et parking sécurisé pour nos patients à la Riviera 3."
+        }
+      ]
+    },
+    "ethique": {
+      "title": "Déontologie et secret professionnel",
+      "subtitle": "La relation d'aide repose avant tout sur une confiance inaltérable entre le praticien et le patient.",
+      "cards": [
+        {
+          "title": "Secret médical inviolable",
+          "description": "Tout ce qui est formulé en séance reste strictement entre vous et le psychologue."
+        },
+        {
+          "title": "Bienveillance et non-jugement",
+          "description": "Chaque histoire de vie est accueillie avec respect, sans préjugé culturel, religieux ou moral."
+        }
+      ]
+    },
+    "faqTitle": "Foire aux questions du cabinet",
+    "faqSubtitle": "Tout ce qu'il faut savoir avant de prendre votre premier rendez-vous.",
+    "faqs": [
+      {
+        "id": "faq-1",
+        "q": "Comment se déroule la première consultation au cabinet ?",
+        "a": "La première séance est un entretien d'accueil et d'écoute bienveillante. Le Dr. KONE prend le temps de comprendre votre situation, vos difficultés et vos attentes, sans aucun jugement, afin de définir ensemble le cadre de suivi le plus adapté."
+      },
+      {
+        "id": "faq-2",
+        "q": "Mes échanges sont-ils couverts par le secret professionnel ?",
+        "a": "Absolument. Conformément au code de déontologie des psychologues, la stricte confidentialité est garantie. Aucune information médicale ou personnelle n'est partagée avec des tiers sans votre consentement explicite."
+      },
+      {
+        "id": "faq-3",
+        "q": "Quelle est la durée moyenne d'une thérapie ou d'un accompagnement ?",
+        "a": "La durée varie selon les objectifs : de quelques séances de ventilation ou de soutien ponctuel (3 à 5 séances) à un suivi psychothérapeutique plus approfondi pour les troubles anxieux ou les bilans complets."
+      },
+      {
+        "id": "faq-4",
+        "q": "Le cabinet propose-t-il des consultations en entreprise ou à domicile ?",
+        "a": "Oui. Dr. KONE intervient régulièrement en milieu professionnel pour la gestion du stress et des conflits, ainsi qu'au domicile des personnes en situation de maladie chronique ou de polyhandicap."
+      }
+    ]
+  },
+  "prestationsMeta": {
+    "homeBadge": "Nos 9 prestations spécialisées",
+    "homeTitle": "Neuf fiches, un parcours clair",
+    "homeSubtitle": "De l'écoute ponctuelle à la psychothérapie en profondeur, chaque prise en charge répond à un protocole clinique rigoureux et individualisé.",
+    "homeCtaLabel": "Explorer toutes les 9 prestations en détail",
+    "pageBanner": {
+      "badge": "Prise en charge clinique structurée",
+      "title": "Nos 9 prestations :",
+      "titleHighlight": "Un parcours thérapeutique clair",
+      "description": "Consultez les détails, déroulements et publics concernés pour chaque soin. Réservez directement en ligne ou échangez avec le secrétariat sur WhatsApp.",
+      "bgImage": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1920&q=80"
+    },
+    "bookingNote": "Cadre confidentiel, écoute bienveillante et secret médical garanti par Dr. KONE Sionfolo Mohamed."
+  },
+  "prestations": [
+    {
+      "id": "consultation-cabinet-entreprise-prive",
+      "number": "01",
+      "title": "Consultation en cabinet, en entreprise, en privé",
+      "shortDescription": "Entretiens psychologiques personnalisés et flexibles selon votre cadre de vie et vos impératifs professionnels.",
+      "fullDescription": "Cette consultation s'adapte à vos besoins spécifiques : en toute intimité dans notre cabinet de Cocody Riviera 3, au sein de votre entreprise pour le bien-être des collaborateurs, ou en privé à domicile pour les situations nécessitant un déplacement.",
+      "publicCible": "Adultes, cadres et salariés d'entreprises, particuliers nécessitant une prise en charge à domicile.",
+      "deroulement": "Premier entretien d'analyse de la demande, définition des axes de travail et cadrage de la fréquence des séances.",
+      "duree": "45 à 60 minutes",
+      "lieux": ["Cabinet Riviera 3", "Entreprise", "À domicile / Privé"],
+      "iconName": "Building2",
+      "tag": "Polyvalent",
+      "badgeColor": "bg-psy-paleSky text-psy-blue",
+      "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "ecoute-entretien-aide",
+      "number": "02",
+      "title": "Écoute et entretien psychologique d'aide",
+      "shortDescription": "Un espace neutre, sécurisant et sans jugement pour déposer votre parole et clarifier vos questionnements.",
+      "fullDescription": "Face à une situation de doute, de crise existentielle, de séparation ou de transition difficile, l'entretien d'aide offre une écoute active inconditionnelle visant à mobiliser vos propres ressources de résilience.",
+      "publicCible": "Toute personne traversant une période d'impasse, de tristesse ou de questionnement.",
+      "deroulement": "Dialogue ouvert, reformulation empathique et identification des leviers d'action immédiats.",
+      "duree": "45 à 60 minutes",
+      "lieux": ["Cabinet Riviera 3", "Téléconsultation"],
+      "iconName": "MessageCircleHeart",
+      "tag": "Essentiel",
+      "badgeColor": "bg-emerald-100 text-psy-action",
+      "image": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "ventilation-psychique",
+      "number": "03",
+      "title": "Ventilation psychique / psychologique",
+      "shortDescription": "Libération émotionnelle pour décharger le trop-plein mental, la surcharge cognitive et les traumatismes récents.",
+      "fullDescription": "La ventilation psychologique est un protocole de décompression rapide destiné à désamorcer le trop-plein émotionnel après un événement choquant, un stress aigu ou un surmenage intense.",
+      "publicCible": "Personnes en surcharge mentale, victimes d'accidents ou de stress aigu, soignants et secouristes.",
+      "deroulement": "Accueil bienveillant de la parole brute, décharge des affects douloureux et techniques d'ancrage somatique.",
+      "duree": "50 minutes",
+      "lieux": ["Cabinet Riviera 3", "En entreprise", "Urgences"],
+      "iconName": "Wind",
+      "tag": "Décompression",
+      "badgeColor": "bg-psy-mintSoft text-psy-action",
+      "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "bilan-psychologique-complet",
+      "number": "04",
+      "title": "Bilan psychologique complet",
+      "shortDescription": "Évaluation clinique approfondie de la personnalité, de la sphère affective et des aptitudes cognitives.",
+      "fullDescription": "Le bilan permet de poser un diagnostic précis ou d'éclairer une orientation éducative ou professionnelle. Il comprend une anamnèse clinique, des tests standardisés et la remise d'un compte-rendu écrit détaillé.",
+      "publicCible": "Enfants (difficultés scolaires, agitation), adolescents, adultes en quête de diagnostic.",
+      "deroulement": "2 à 3 séances de passation de tests d'évaluation suivies d'une séance de restitution avec rapport officiel.",
+      "duree": "3 séances complètes",
+      "lieux": ["Cabinet Riviera 3"],
+      "iconName": "ClipboardCheck",
+      "tag": "Diagnostic",
+      "badgeColor": "bg-psy-paleSky text-psy-navy",
+      "image": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "suivi-accompagnement",
+      "number": "05",
+      "title": "Suivi, accompagnement psychologique",
+      "shortDescription": "Programme continu pour ancrer des changements durables et prévenir les rechutes dépressives ou anxieuses.",
+      "fullDescription": "Un suivi structuré et régulier qui chemine avec vous pour consolider vos acquis psychologiques, travailler sur vos schémas relationnels et développer une autonomie émotionnelle pérenne.",
+      "publicCible": "Enfants, adolescents et adultes nécessitant un soutien régulier dans le temps.",
+      "deroulement": "Séances hebdomadaires ou bimensuelles avec objectifs convenus d'un commun accord.",
+      "duree": "45 minutes / séance",
+      "lieux": ["Cabinet Riviera 3", "À distance"],
+      "iconName": "TrendingUp",
+      "tag": "Continuité",
+      "badgeColor": "bg-emerald-50 text-emerald-800",
+      "image": "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "soins-polyhandicap",
+      "number": "06",
+      "title": "Soins psychologiques en lien au polyhandicap",
+      "shortDescription": "Accompagnement adapté pour les personnes en situation de handicap complexe et soutien primordial aux familles.",
+      "fullDescription": "Prise en charge psychothérapeutique adaptée aux altérations physiques et cognitives, en lien étroit avec l'équipe pluridisciplinaire et un soutien psychologique fort apporté aux aidants familiaux.",
+      "publicCible": "Enfants et adultes polyhandicapés, fratries, parents et équipes d'accompagnement.",
+      "deroulement": "Approche sensorielle, communication alternative et entretiens de décharge pour les aidants.",
+      "duree": "Séance sur-mesure",
+      "lieux": ["Cabinet Riviera 3", "À domicile", "Structures spécialisées"],
+      "iconName": "Accessibility",
+      "tag": "Spécialisé",
+      "badgeColor": "bg-amber-50 text-amber-800",
+      "image": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "soins-palliatifs-maladies-chroniques",
+      "number": "07",
+      "title": "Soins palliatifs en lien aux maladies chroniques",
+      "shortDescription": "Présence empathique et soutien psychologique dans l'épreuve de la maladie grave ou en fin de vie.",
+      "fullDescription": "Un accompagnement axé sur la dignité, la gestion de l'angoisse de mort, le soulagement de la souffrance morale et le travail de deuil pour les patients et leurs proches.",
+      "publicCible": "Patients atteints de pathologies lourdes (cancer, insuffisances organiques, etc.) et leurs familles.",
+      "deroulement": "Entretiens de soutien au chevet du patient ou en cabinet, accompagnement au deuil.",
+      "duree": "Selon tolérance du patient",
+      "lieux": ["À domicile", "Établissements de santé", "Cabinet"],
+      "iconName": "HeartPulse",
+      "tag": "Humanité",
+      "badgeColor": "bg-rose-50 text-rose-800",
+      "image": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "psychotherapie-individuelle-groupale",
+      "number": "08",
+      "title": "Psychothérapie individuelle ou groupale",
+      "shortDescription": "Thérapie par la parole et méthodes psycho-dynamiques pour dépasser les troubles anxieux et de l'humeur.",
+      "fullDescription": "Pratique thérapeutique visant à traiter en profondeur les phobies, l'angoisse généralisée, les épisodes dépressifs et les difficultés d'estime de soi, individuellement ou en dynamique de groupe bienveillante.",
+      "publicCible": "Toute personne souffrant de difficultés psychologiques répétitives.",
+      "deroulement": "Cadre confidentiel strict, régularité des séances, exploration des causes et mise en place de nouvelles stratégies.",
+      "duree": "50 min (individuel) / 90 min (groupe)",
+      "lieux": ["Cabinet Riviera 3"],
+      "iconName": "Users",
+      "tag": "Profondeur",
+      "badgeColor": "bg-psy-paleSky text-psy-blue",
+      "image": "https://images.unsplash.com/photo-1573497019236-17f8177b81e8?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "couple-coaching-parental",
+      "number": "09",
+      "title": "Psychothérapie de couple et coaching parental",
+      "shortDescription": "Restauration du dialogue amoureux et outils d'autorité positive pour une vie de famille apaisée.",
+      "fullDescription": "Aide les partenaires à sortir des cercles vicieux de reproches et d'incompréhension, et guide les parents désemparés face aux comportements difficiles, colères ou troubles scolaires de leurs enfants.",
+      "publicCible": "Couples en crise ou en questionnement, parents d'enfants et d'adolescents.",
+      "deroulement": "Médiation guidée, exercices de communication non-violente et protocoles éducatifs concrets.",
+      "duree": "60 à 75 minutes",
+      "lieux": ["Cabinet Riviera 3"],
+      "iconName": "HeartHandshake",
+      "tag": "Famille et couple",
+      "badgeColor": "bg-psy-mintSoft text-psy-action",
+      "image": "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=600&q=80"
+    }
+  ],
+  "astucesMeta": {
+    "homeBadge": "Espace éducatif et ressources pratiques",
+    "homeTitle": "Astuces et guides pratiques",
+    "homeSubtitle": "Des fiches concrètes rédigées par le psychologue clinicien : clés éducatives, désamorçage de conflits et soutien aux aidants.",
+    "homeCtaLabel": "Accéder à l'espace complet des guides et fiches PDF",
+    "pageBanner": {
+      "badge": "Espace éducatif et fiches pratiques",
+      "title": "Ressources et guides cliniques",
+      "titleHighlight": "pour vous et vos proches",
+      "description": "Consultez et téléchargez gratuitement nos fiches thématiques rédigées par le psychologue clinicien : éducation positive, apaisement de l'anxiété, médiation de couple et soutien aux aidants.",
+      "bgImage": "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1920&q=80"
+    },
+    "bottomCtaTitle": "Une situation nécessite un regard personnalisé ?",
+    "bottomCtaDescription": "Les guides fournissent des repères, mais l'entretien clinique permet de cibler votre réalité."
+  },
+  "guides": [
+    {
+      "id": "3-phrases-enfant",
+      "title": "3 phrases essentielles pour sécuriser votre enfant face à l'angoisse",
+      "theme": "parents",
+      "themeLabel": "Parents et enfants",
+      "readTime": "3 min de lecture",
+      "type": "Fiche PDF",
+      "summary": "Découvrez les mots précis qui activent le sentiment de sécurité intérieure chez l'enfant et désamorcent immédiatement les crises d'angoisse ou de colère.",
+      "points": [
+        "« Je vois que tu as peur, et je suis là avec toi » : valider l'émotion sans la minimiser.",
+        "« Ton corps réagit normalement, respire avec moi » : ramener l'attention au corps.",
+        "« Ensemble, nous trouverons une solution » : sortir de la solitude de l'angoisse."
+      ],
+      "image": "https://images.unsplash.com/photo-1476703993599-0035a21b17a9?auto=format&fit=crop&w=600&q=80",
+      "downloadUrl": ""
+    },
+    {
+      "id": "gerer-conflit-sans-aggraver",
+      "title": "Gérer un conflit professionnel ou de couple sans l'aggraver",
+      "theme": "entreprise",
+      "themeLabel": "Entreprise et conflits",
+      "readTime": "4 min de lecture",
+      "type": "Check-list",
+      "summary": "Méthode en 5 étapes pour désamorcer l'agressivité verbale, sortir du rapport de force et restaurer une négociation constructive.",
+      "points": [
+        "La règle du temps mort de 20 minutes (baisse de l'amygdale cérébrale).",
+        "Exprimer ses besoins avec le « Je » sans accuser avec le « Tu ».",
+        "Reformuler les propos de l'autre pour valider l'écoute avant de répondre."
+      ],
+      "image": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
+      "downloadUrl": ""
+    },
+    {
+      "id": "accompagner-proche-maladie-chronique",
+      "title": "Accompagner un proche atteint d'une maladie chronique sans s'épuiser",
+      "theme": "maladies",
+      "themeLabel": "Maladies chroniques",
+      "readTime": "5 min de lecture",
+      "type": "Guide pratique",
+      "summary": "Conseils du psychologue clinicien pour préserver la santé mentale des aidants et éviter le syndrome d'épuisement émotionnel.",
+      "points": [
+        "Reconnaître les signes précurseurs du burn-out de l'aidant.",
+        "Maintenir des espaces personnels sacrés et sans culpabilité.",
+        "Déléguer les soins logistiques pour préserver la relation affective."
+      ],
+      "image": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80",
+      "downloadUrl": ""
+    },
+    {
+      "id": "communication-couple-bienveillante",
+      "title": "Sortir des reproches : reconnecter le dialogue dans le couple",
+      "theme": "couple",
+      "themeLabel": "Couple et famille",
+      "readTime": "4 min de lecture",
+      "type": "Fiche PDF",
+      "summary": "Comment transformer une critique destructrice en une demande claire et renouer avec la complicité affective des débuts.",
+      "points": [
+        "Remplacer le reproche par l'expression sincère de sa vulnérabilité.",
+        "Le rituel des 10 minutes d'écoute sans interruption chaque soir.",
+        "Redécouvrir la gratitude quotidienne pour les petits gestes du partenaire."
+      ],
+      "image": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80",
+      "downloadUrl": ""
+    },
+    {
+      "id": "sommeil-ruminations-nocturnes",
+      "title": "Désamorcer le petit vélo mental et retrouver un sommeil réparateur",
+      "theme": "stress",
+      "themeLabel": "Stress et émotions",
+      "readTime": "3 min de lecture",
+      "type": "Check-list",
+      "summary": "Techniques psychologiques concrètes pour stopper les ruminations nocturnes et préparer le système nerveux au repos.",
+      "points": [
+        "Le carnet de décharge mentale à poser sur la table de chevet.",
+        "La cohérence cardiaque 5/5 pratiquée 15 minutes avant d'éteindre la lumière.",
+        "La défocalisation cognitive pour calmer l'hyper-vigilance cérébrale."
+      ],
+      "image": "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=600&q=80",
+      "downloadUrl": ""
+    },
+    {
+      "id": "soutien-famille-polyhandicap",
+      "title": "Guide de soutien psychologique pour les familles touchées par le polyhandicap",
+      "theme": "handicap",
+      "themeLabel": "Polyhandicap et famille",
+      "readTime": "6 min de lecture",
+      "type": "Guide pratique",
+      "summary": "Un guide chaleureux pour soutenir le moral des parents, intégrer la fratrie et rompre l'isolement social.",
+      "points": [
+        "Préserver l'équilibre de la fratrie et l'attention accordée à chaque enfant.",
+        "Créer un réseau de relais bienveillants et d'entraide communautaire.",
+        "Accueillir le deuil de l'enfant idéal pour célébrer chaque progrès réel."
+      ],
+      "image": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80",
+      "downloadUrl": ""
+    }
+  ],
+  "rendezVous": {
+    "wizardBadge": "Prise de rendez-vous simplifiée",
+    "wizardTitle": "Demande de rendez-vous en 4 étapes",
+    "wizardSubtitle": "Planifiez votre consultation en quelques clics. Recevez un accusé immédiat par WhatsApp ou e-mail, puis un appel de confirmation personnalisé.",
+    "pageBanner": {
+      "badge": "Prise en charge rapide et confidentielle",
+      "title": "Prendre un rendez-vous",
+      "titleHighlight": "au cabinet Le Psy Herb",
+      "description": "Remplissez le formulaire guidé ci-dessous. Dès réception, le secrétariat du Dr. KONE Sionfolo Mohamed valide votre créneau par WhatsApp ou appel téléphonique.",
+      "bgImage": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1920&q=80"
+    },
+    "slots": [
+      "Matin (08h00 – 12h00)",
+      "Après-midi (14h00 – 17h00)",
+      "Fin de journée (17h00 – 19h00)"
+    ],
+    "locations": {
+      "cabinetTitle": "Au cabinet (Riviera 3)",
+      "cabinetDesc": "Cadre calme et intime",
+      "entrepriseTitle": "En entreprise",
+      "entrepriseDesc": "Gestion du personnel / stress",
+      "priveTitle": "En privé / domicile",
+      "priveDesc": "Déplacement adapté"
+    },
+    "reassuranceCards": [
+      {
+        "title": "Discrétion absolue",
+        "description": "Aucun détail médical confidentiel n'est exigé lors de la demande. Vous exposez vos besoins en toute intimité avec le psychologue."
+      },
+      {
+        "title": "Réponse sous 24h",
+        "description": "Nous confirmons chaque date avec vous pour convenir de l'horaire précis selon vos disponibilités professionnelles ou scolaires."
+      },
+      {
+        "title": "Besoin d'urgence ?",
+        "description": "Contactez directement le secrétariat sur WhatsApp pour les situations nécessitant une écoute prioritaire."
+      }
+    ],
+    "tipsTitle": "Conseils pour votre première séance :",
+    "tips": [
+      "Prévoyez d'arriver 5 minutes avant l'heure pour vous détendre dans notre espace d'accueil.",
+      "Pour un bilan psychologique d'enfant, munissez-vous des éventuels livrets scolaires ou bilans antérieurs.",
+      "Venez tel que vous êtes : aucune préparation particulière n'est requise, la parole se libère naturellement."
+    ]
+  },
+  "breathing": {
+    "badge": "Outil thérapeutique psycho-corporel",
+    "title": "Cohérence cardiaque et régulation vague",
+    "subtitle": "5 secondes d'inspiration, 5 secondes d'expiration. En 3 minutes, votre rythme cardiaque s'harmonise et votre stress diminue naturellement.",
+    "inspireSeconds": 5,
+    "expireSeconds": 5,
+    "inspireLabel": "Inspirez",
+    "expireLabel": "Expirez",
+    "inspireCue": "Ouvrez le thorax",
+    "expireCue": "Relâchez les épaules",
+    "inspireInstruction": "Laissez l'air emplir vos poumons calmement par le nez...",
+    "expireInstruction": "Soufflez doucement et lentement par la bouche...",
+    "idleInstruction": "Cliquez sur démarrer pour synchroniser votre système nerveux.",
+    "benefitLabel": "Effet relaxant documenté"
+  },
+  "contactPage": {
+    "pageBanner": {
+      "badge": "Cocody, Riviera 3 • Abidjan",
+      "title": "Nous contacter et",
+      "titleHighlight": "venir au cabinet",
+      "description": "Dr. KONE Sionfolo Mohamed et son équipe vous répondent avec bienveillance et rapidité pour toute question ou prise de rendez-vous.",
+      "bgImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80"
+    },
+    "formTitle": "Envoyer un message au Dr. KONE",
+    "formSubtitle": "Pour une demande d'information, un devis d'intervention en entreprise ou une question sur nos soins :",
+    "mapTitle": "Cabinet Le Psy Herb • Riviera 3",
+    "mapSubtitle": "Cocody, Riviera 3, Abidjan — Côte d'Ivoire",
+    "mapBgImage": "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80",
+    "mapButtonLabel": "Ouvrir sur Google Maps"
+  }
+}

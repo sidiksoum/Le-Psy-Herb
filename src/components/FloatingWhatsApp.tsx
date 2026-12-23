@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, Calendar, X, Phone, ShieldCheck } from 'lucide-react';
-import { CABINET_INFO } from '../data/psyHerbData';
+import { useSiteContent } from '../context/ContentContext';
+import { buildWhatsAppUrl } from '../types/siteContent';
 
 interface FloatingWhatsAppProps {
   onOpenBooking: () => void;
@@ -9,6 +10,9 @@ interface FloatingWhatsAppProps {
 
 export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onOpenBooking }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { content } = useSiteContent();
+  const { cabinet } = content;
+  const whatsappUrl = buildWhatsAppUrl(cabinet, cabinet.whatsappDefaultMessage);
 
   return (
     <div className="fixed bottom-[120px] sm:bottom-6 right-3 sm:right-6 z-50 flex flex-col items-end gap-2">
@@ -73,17 +77,17 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onOpenBookin
               </button>
 
               <a
-                href={CABINET_INFO.whatsappUrl}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-[#059669]" />
-                <span>Discuter sur WhatsApp (+225 07 77 28 51 02)</span>
+                <span>Discuter sur WhatsApp ({cabinet.telephone})</span>
               </a>
 
               <a
-                href={`tel:${CABINET_INFO.telephoneRaw}`}
+                href={`tel:${cabinet.telephoneRaw}`}
                 className="w-full text-center py-1 text-[10px] font-semibold text-[#334155] hover:text-[#059669] transition-colors flex items-center justify-center gap-1"
               >
                 <Phone className="w-3 h-3 text-[#059669]" />
@@ -105,7 +109,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onOpenBookin
           whileTap={{ scale: 0.92 }}
           className="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white shadow-2xl shadow-[#25D366]/40 border-2 border-white transition-all cursor-pointer"
           aria-label="Ouvrir le contact WhatsApp"
-          title="Discuter sur WhatsApp (+225 07 77 28 51 02)"
+          title={`Discuter sur WhatsApp (${cabinet.telephone})`}
         >
           {/* Logo officiel WhatsApp vectoriel ultra-net */}
           <svg

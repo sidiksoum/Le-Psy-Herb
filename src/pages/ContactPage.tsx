@@ -4,7 +4,8 @@ import {
   MessageCircle,
   ExternalLink, Navigation, Calendar
 } from 'lucide-react';
-import { CABINET_INFO } from '../data/psyHerbData';
+import { useSiteContent } from '../context/ContentContext';
+import { buildWhatsAppUrl } from '../types/siteContent';
 import { DecorativeMotifs } from '../components/DecorativeMotifs';
 
 interface ContactPageProps {
@@ -12,6 +13,11 @@ interface ContactPageProps {
 }
 
 export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
+  const { content } = useSiteContent();
+  const { cabinet, contactPage } = content;
+  const { pageBanner } = contactPage;
+  const whatsappUrl = buildWhatsAppUrl(cabinet, cabinet.whatsappDefaultMessage);
+
   const [name, setName] = useState('');
   const [contactInfo, setContactInfo] = useState('');
   const [message, setMessage] = useState('');
@@ -26,8 +32,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
   const handleSendWhatsApp = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!name || !contactInfo || !message) return;
-    const whatsappMsg = `Bonjour Dr. KONE (Cabinet Le Psy Herb),\nMessage depuis le site :\n• Nom : ${name}\n• Coordonnées : ${contactInfo}\n• Message : ${message}`;
-    window.open(`https://wa.me/2250777285102?text=${encodeURIComponent(whatsappMsg)}`, '_blank');
+    const whatsappMsg = `Bonjour Dr. KONE (Cabinet ${cabinet.name}),\nMessage depuis le site :\n• Nom : ${name}\n• Coordonnées : ${contactInfo}\n• Message : ${message}`;
+    window.open(buildWhatsAppUrl(cabinet, whatsappMsg), '_blank');
     setSent(true);
     setSentMethod('whatsapp');
   };
@@ -36,8 +42,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
     if (e) e.preventDefault();
     if (!name || !contactInfo || !message) return;
     const subject = `Message de contact : ${name}`;
-    const body = `Bonjour Dr. KONE Sionfolo Mohamed,\n\nVous avez reçu une prise de contact depuis le site Le Psy Herb :\n\n• Nom et prénom : ${name}\n• Coordonnées : ${contactInfo}\n• Message :\n${message}\n\nBien cordialement,\n${name}`;
-    window.location.href = `mailto:sionfolok@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const body = `Bonjour ${cabinet.praticien.nom},\n\nVous avez reçu une prise de contact depuis le site ${cabinet.name} :\n\n• Nom et prénom : ${name}\n• Coordonnées : ${contactInfo}\n• Message :\n${message}\n\nBien cordialement,\n${name}`;
+    window.location.href = `mailto:${cabinet.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
     setSentMethod('email');
   };
@@ -52,7 +58,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
       >
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <img
-            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80"
+            src={pageBanner.bgImage}
             alt="Contact et Accès"
             className="w-full h-full object-cover opacity-25"
           />
@@ -69,14 +75,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#48C81B]/20 border border-[#48C81B] text-[#48C81B]">
               <MapPin className="w-3.5 h-3.5 text-[#48C81B]" />
-              <span>Cocody, Riviera 3 • Abidjan</span>
+              <span>{pageBanner.badge}</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-white">
-              Nous contacter et <br />
-              <span className="text-[#48C81B]">venir au cabinet</span>
+              {pageBanner.title} <br />
+              <span className="text-[#48C81B]">{pageBanner.titleHighlight}</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Dr. KONE Sionfolo Mohamed et son équipe vous répondent avec bienveillance et rapidité pour toute question ou prise de rendez-vous.
+              {pageBanner.description}
             </p>
           </div>
         </div>
@@ -104,7 +110,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
                   </div>
                   <div>
                     <strong className="text-[#13284C] block">Adresse du cabinet :</strong>
-                    <span className="text-[#334155]">{CABINET_INFO.adresse}</span>
+                    <span className="text-[#334155]">{cabinet.adresse}</span>
                   </div>
                 </div>
 
@@ -114,8 +120,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
                   </div>
                   <div>
                     <strong className="text-[#13284C] block">Appel et WhatsApp :</strong>
-                    <a href={`tel:${CABINET_INFO.telephoneRaw}`} className="text-[#059669] font-bold hover:underline">
-                      {CABINET_INFO.telephone}
+                    <a href={`tel:${cabinet.telephoneRaw}`} className="text-[#059669] font-bold hover:underline">
+                      {cabinet.telephone}
                     </a>
                   </div>
                 </div>
@@ -126,8 +132,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
                   </div>
                   <div>
                     <strong className="text-[#13284C] block">Adresse électronique :</strong>
-                    <a href={`mailto:${CABINET_INFO.email}`} className="text-[#059669] font-semibold hover:underline">
-                      {CABINET_INFO.email}
+                    <a href={`mailto:${cabinet.email}`} className="text-[#059669] font-semibold hover:underline">
+                      {cabinet.email}
                     </a>
                   </div>
                 </div>
@@ -138,7 +144,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
                   </div>
                   <div>
                     <strong className="text-[#13284C] block">Horaires de consultation :</strong>
-                    <span className="text-[#334155]">{CABINET_INFO.horaires}</span>
+                    <span className="text-[#334155]">{cabinet.horaires}</span>
                   </div>
                 </div>
               </div>
@@ -154,7 +160,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
                 </button>
 
                 <a
-                  href={CABINET_INFO.whatsappUrl}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs transition-colors"
@@ -169,14 +175,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
             <div className="p-5 rounded-3xl bg-white border border-emerald-200 shadow-sm space-y-2">
               <div className="flex items-center gap-2 text-[#059669] font-bold text-xs">
                 <Navigation className="w-4 h-4" />
-                <span>Accès au cabinet à Riviera 3</span>
+                <span>Accès au cabinet</span>
               </div>
               <p className="text-xs text-[#334155] leading-relaxed">
-                Le cabinet est situé à Cocody Riviera 3, dans un quartier calme, discret et sécurisé.
-                Accessible facilement en véhicule personnel (stationnement disponible) ou en VTC / Taxi.
+                {cabinet.accessDescription}
               </p>
               <div className="pt-1 text-[11px] text-[#059669] font-semibold">
-                📍 Repère : Proche des axes majeurs de la Riviera 3, plan précis transmis par WhatsApp lors de la confirmation du RDV.
+                📍 {cabinet.accessLandmark}
               </div>
             </div>
 
@@ -188,10 +193,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
             {/* Quick Contact Form */}
             <div className="p-6 rounded-3xl bg-white border border-emerald-200 shadow-sm">
               <h3 className="text-lg font-bold font-display text-[#13284C] mb-1">
-                Envoyer un message au Dr. KONE
+                {contactPage.formTitle}
               </h3>
               <p className="text-xs text-[#334155] mb-5">
-                Pour une demande d'information, un devis d'intervention en entreprise ou une question sur nos soins :
+                {contactPage.formSubtitle}
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-3.5">
@@ -242,7 +247,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
                     <div>
                       {sentMethod === 'whatsapp'
                         ? '✓ Votre message a été ouvert sur WhatsApp pour envoi direct au praticien !'
-                        : '✓ Votre logiciel de messagerie a été ouvert avec le courriel prérempli à sionfolok@gmail.com !'}
+                        : `✓ Votre logiciel de messagerie a été ouvert avec le courriel prérempli à ${cabinet.email} !`}
                     </div>
                     <button
                       type="button"
@@ -290,7 +295,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
             >
               <div
                 className="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none"
-                style={{ backgroundImage: `url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80')` }}
+                style={{ backgroundImage: `url('${contactPage.mapBgImage}')` }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A162B] via-[#13284C]/80 to-transparent" />
 
@@ -298,16 +303,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
                 <div className="w-10 h-10 rounded-full bg-[#48C81B] text-[#13284C] flex items-center justify-center mx-auto font-black text-lg">
                   Ψ
                 </div>
-                <h4 className="font-bold text-sm sm:text-base text-white">Cabinet Le Psy Herb • Riviera 3</h4>
-                <p className="text-xs text-emerald-100">Cocody, Riviera 3, Abidjan — Côte d'Ivoire</p>
+                <h4 className="font-bold text-sm sm:text-base text-white">{contactPage.mapTitle}</h4>
+                <p className="text-xs text-emerald-100">{contactPage.mapSubtitle}</p>
                 <div className="pt-2">
                   <a
-                    href="https://maps.google.com/?q=Cocody+Riviera+3+Abidjan"
+                    href={cabinet.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-[#13284C] font-bold text-xs hover:bg-[#48C81B] transition-colors"
                   >
-                    <span>Ouvrir sur Google Maps</span>
+                    <span>{contactPage.mapButtonLabel}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>

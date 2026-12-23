@@ -1,24 +1,28 @@
 import React from 'react';
 import { AstucesGuidesSection } from '../components/AstucesGuidesSection';
 import { ChevronRight, BookOpen } from 'lucide-react';
-import { CABINET_INFO } from '../data/psyHerbData';
+import { useSiteContent } from '../context/ContentContext';
+import { buildWhatsAppUrl } from '../types/siteContent';
 
 interface AstucesPageProps {
   onNavigateTo: (page: string) => void;
 }
 
 export const AstucesPage: React.FC<AstucesPageProps> = ({ onNavigateTo }) => {
+  const { content } = useSiteContent();
+  const { cabinet, astucesMeta } = content;
+  const { pageBanner } = astucesMeta;
+  const whatsappUrl = buildWhatsAppUrl(cabinet, cabinet.whatsappDefaultMessage);
+
   return (
     <div className="bg-psy-gradient min-h-screen">
-
-      {/* Header Banner - Solid background #0B1528, 100% visible */}
       <section
         className="relative py-12 sm:py-16 text-white overflow-hidden"
         style={{ backgroundColor: '#0B1528' }}
       >
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <img
-            src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1920&q=80"
+            src={pageBanner.bgImage}
             alt="Astuces et Guides"
             className="w-full h-full object-cover opacity-25"
           />
@@ -35,31 +39,33 @@ export const AstucesPage: React.FC<AstucesPageProps> = ({ onNavigateTo }) => {
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#48C81B]/20 border border-[#48C81B] text-[#48C81B]">
               <BookOpen className="w-3.5 h-3.5 text-[#48C81B]" />
-              <span>Espace éducatif et fiches pratiques</span>
+              <span>{pageBanner.badge}</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-white">
-              Ressources et guides cliniques <br />
-              <span className="text-[#48C81B]">pour vous et vos proches</span>
+              {pageBanner.title} <br />
+              <span className="text-[#48C81B]">{pageBanner.titleHighlight}</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Consultez et téléchargez gratuitement nos fiches thématiques rédigées par le psychologue clinicien : éducation positive, apaisement de l'anxiété, médiation de couple et soutien aux aidants.
+              {pageBanner.description}
             </p>
           </div>
         </div>
       </section>
 
-      {/* Guides Grid & Filter Section */}
       <AstucesGuidesSection />
 
-      {/* Bottom Advice Box */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div
           className="p-6 sm:p-8 rounded-3xl text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-soft-sm border border-emerald-400/40"
           style={{ backgroundColor: '#13284C' }}
         >
           <div className="space-y-1 text-center md:text-left">
-            <h3 className="text-lg sm:text-xl font-bold font-display text-white">Une situation nécessite un regard personnalisé ?</h3>
-            <p className="text-xs text-slate-200">Les guides fournissent des repères, mais l'entretien clinique permet de cibler votre réalité.</p>
+            <h3 className="text-lg sm:text-xl font-bold font-display text-white">
+              {astucesMeta.bottomCtaTitle}
+            </h3>
+            <p className="text-xs text-slate-200">
+              {astucesMeta.bottomCtaDescription}
+            </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2.5">
@@ -70,17 +76,16 @@ export const AstucesPage: React.FC<AstucesPageProps> = ({ onNavigateTo }) => {
               Prendre un rendez-vous
             </button>
             <a
-              href={CABINET_INFO.whatsappUrl}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/30 transition-all text-center"
             >
-              WhatsApp (+225 07 77 28 51 02)
+              WhatsApp ({cabinet.telephone})
             </a>
           </div>
         </div>
       </div>
-
     </div>
   );
 };

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Calendar, MessageCircle, Home } from 'lucide-react';
-import { CABINET_INFO } from '../data/psyHerbData';
+import { useSiteContent } from '../context/ContentContext';
+import { buildWhatsAppUrl } from '../types/siteContent';
 
 interface NavbarProps {
   currentPage: string;
@@ -10,13 +11,16 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { content } = useSiteContent();
+  const { cabinet, navigation, prestations } = content;
+  const whatsappUrl = buildWhatsAppUrl(cabinet, cabinet.whatsappDefaultMessage);
 
   const navItems = [
-    { id: 'home', label: 'Accueil', icon: <Home className="w-4 h-4" /> },
-    { id: 'cabinet', label: 'Le cabinet' },
-    { id: 'prestations', label: 'Prestations' },
-    { id: 'astuces', label: 'Astuces et guides' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'home', label: navigation.labels.home, icon: <Home className="w-4 h-4" /> },
+    { id: 'cabinet', label: navigation.labels.cabinet },
+    { id: 'prestations', label: navigation.labels.prestations },
+    { id: 'astuces', label: navigation.labels.astuces },
+    { id: 'contact', label: navigation.labels.contact },
   ];
 
   const handleItemClick = (id: string) => {
@@ -36,22 +40,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           >
             <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-soft-sm group-hover:scale-105 transition-all duration-300 border border-emerald-300 bg-white">
               <img
-                src="/logo-psy-herb.png"
-                alt="Logo Le Psy Herb"
+                src={cabinet.logoUrl}
+                alt={`Logo ${cabinet.name}`}
                 className="w-full h-full object-cover"
               />
             </div>
             <div>
               <div className="flex items-center gap-1">
                 <span className="text-xl font-black font-display tracking-tight text-[#13284C]">
-                  Le Psy <span className="text-[#059669]">Herb</span>
+                  {cabinet.brandPrefix} <span className="text-[#059669]">{cabinet.brandAccent}</span>
                 </span>
                 <span className="hidden sm:inline-block px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  Expertise
+                  {cabinet.brandBadge}
                 </span>
               </div>
               <p className="text-[10px] font-bold text-[#059669] tracking-tight">
-                pour vous soulager !
+                {cabinet.devise.replace(cabinet.name, '').trim() || cabinet.devise}
               </p>
             </div>
           </button>
@@ -88,14 +92,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           <div className="hidden sm:flex items-center gap-2 shrink-0">
             {/* WhatsApp CTA */}
             <a
-              href={CABINET_INFO.whatsappUrl}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-sm shrink-0"
               title="Discuter sur WhatsApp"
             >
               <MessageCircle className="w-3.5 h-3.5 text-[#059669] fill-emerald-600/20" />
-              <span>WhatsApp</span>
+              <span>{navigation.ctaWhatsapp}</span>
             </a>
 
             {/* Prendre RDV (format compact, pas de bouton trop gros) */}
@@ -104,14 +108,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-[#059669] hover:bg-[#047857] shadow-sm hover:shadow-glow-action transition-all cursor-pointer shrink-0"
             >
               <Calendar className="w-3.5 h-3.5 text-emerald-200" />
-              <span>Prendre RDV</span>
+              <span>{navigation.ctaRdv}</span>
             </button>
           </div>
 
           {/* Mobile hamburger trigger */}
           <div className="flex lg:hidden items-center gap-1.5">
             <a
-              href={CABINET_INFO.whatsappUrl}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-xl bg-emerald-50 text-[#059669] border border-emerald-300 sm:hidden"
@@ -156,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   </span>
                   {item.id === 'prestations' && (
                     <span className="text-[10px] bg-[#059669] text-white px-2 py-0.5 rounded-full font-black">
-                      9
+                      {prestations.length}
                     </span>
                   )}
                 </button>
@@ -173,14 +177,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               </button>
 
               <a
-                href={CABINET_INFO.whatsappUrl}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-50 text-emerald-900 border border-emerald-300 rounded-xl text-xs font-bold"
               >
                 <MessageCircle className="w-4 h-4 text-[#059669]" />
-                <span>Écrire sur WhatsApp (+225 07 77 28 51 02)</span>
+                <span>Écrire sur WhatsApp ({cabinet.telephone})</span>
               </a>
             </div>
           </motion.div>

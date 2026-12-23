@@ -5,7 +5,8 @@ import {
   TrendingUp, Accessibility, HeartPulse, Users, HeartHandshake,
   ArrowRight, MessageCircle, Calendar, Check, X, Clock, MapPin, Sparkles
 } from 'lucide-react';
-import { PRESTATIONS_DATA, Prestation } from '../data/psyHerbData';
+import { useSiteContent } from '../context/ContentContext';
+import { buildWhatsAppUrl, PrestationItem } from '../types/siteContent';
 import { DecorativeMotifs } from './DecorativeMotifs';
 
 interface PrestationsSectionProps {
@@ -15,7 +16,9 @@ interface PrestationsSectionProps {
 export const PrestationsSection: React.FC<PrestationsSectionProps> = ({
   onSelectPrestationForBooking,
 }) => {
-  const [selectedPrestation, setSelectedPrestation] = useState<Prestation | null>(null);
+  const { content } = useSiteContent();
+  const { prestations, prestationsMeta, cabinet } = content;
+  const [selectedPrestation, setSelectedPrestation] = useState<PrestationItem | null>(null);
 
   const getIcon = (name: string) => {
     switch (name) {
@@ -33,8 +36,10 @@ export const PrestationsSection: React.FC<PrestationsSectionProps> = ({
   };
 
   const getWhatsAppPrestationLink = (title: string) => {
-    const text = encodeURIComponent(`Bonjour Dr. KONE, je souhaite me renseigner ou prendre rendez-vous pour la prestation : "${title}".`);
-    return `https://wa.me/2250777285102?text=${text}`;
+    return buildWhatsAppUrl(
+      cabinet,
+      `Bonjour Dr. KONE, je souhaite me renseigner ou prendre rendez-vous pour la prestation : "${title}".`
+    );
   };
 
   return (
@@ -48,19 +53,19 @@ export const PrestationsSection: React.FC<PrestationsSectionProps> = ({
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-[#059669] mb-3 shadow-sm border border-emerald-200">
             <span className="w-2 h-2 rounded-full bg-[#8EE061]"></span>
-            <span>Nos 9 prestations spécialisées</span>
+            <span>{prestationsMeta.homeBadge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-[#0D1B3E] tracking-tight">
-            Neuf fiches, un parcours clair
+            {prestationsMeta.homeTitle}
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#1E293B] font-medium leading-relaxed">
-            De l'écoute ponctuelle à la psychothérapie en profondeur, chaque prise en charge répond à un protocole clinique rigoureux et individualisé.
+            {prestationsMeta.homeSubtitle}
           </p>
         </div>
 
-        {/* 9 Cards Grid */}
+        {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {PRESTATIONS_DATA.map((prestation, index) => (
+          {prestations.map((prestation, index) => (
             <motion.div
               key={prestation.id}
               initial={{ opacity: 0, y: 15 }}
@@ -227,7 +232,7 @@ export const PrestationsSection: React.FC<PrestationsSectionProps> = ({
 
                 <div className="p-2.5 rounded-xl bg-emerald-50 text-[11px] text-emerald-900 flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#059669] shrink-0" />
-                  <span>Cadre confidentiel, écoute bienveillante et secret médical garanti par Dr. KONE Sionfolo Mohamed.</span>
+                  <span>{prestationsMeta.bookingNote}</span>
                 </div>
               </div>
 

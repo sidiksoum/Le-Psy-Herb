@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, Download, Share2, Clock, CheckCircle2, X, MessageCircle, FileText, CheckSquare, Sparkles } from 'lucide-react';
-import { PRACTICAL_GUIDES, PracticalGuide } from '../data/psyHerbData';
+import { useSiteContent } from '../context/ContentContext';
+import { PracticalGuideItem } from '../types/siteContent';
 import { DecorativeMotifs } from './DecorativeMotifs';
 
 export const AstucesGuidesSection: React.FC = () => {
+  const { content } = useSiteContent();
+  const { guides, astucesMeta, cabinet } = content;
   const [selectedTheme, setSelectedTheme] = useState<string>('all');
-  const [activeGuide, setActiveGuide] = useState<PracticalGuide | null>(null);
+  const [activeGuide, setActiveGuide] = useState<PracticalGuideItem | null>(null);
   const [downloadSuccess, setDownloadSuccess] = useState<boolean>(false);
 
   const themes = [
@@ -20,16 +23,20 @@ export const AstucesGuidesSection: React.FC = () => {
   ];
 
   const filteredGuides = selectedTheme === 'all'
-    ? PRACTICAL_GUIDES
-    : PRACTICAL_GUIDES.filter((g) => g.theme === selectedTheme);
+    ? guides
+    : guides.filter((g) => g.theme === selectedTheme);
 
-  const handleDownload = () => {
+  const handleDownload = (guide: PracticalGuideItem) => {
+    if (guide.downloadUrl && guide.downloadUrl.trim()) {
+      window.open(guide.downloadUrl.trim(), '_blank', 'noopener,noreferrer');
+      return;
+    }
     setDownloadSuccess(true);
     setTimeout(() => setDownloadSuccess(false), 3000);
   };
 
-  const shareViaWhatsApp = (guide: PracticalGuide) => {
-    const text = encodeURIComponent(`Découvrez cette ressource du cabinet Le Psy Herb : "${guide.title}" - ${guide.summary}`);
+  const shareViaWhatsApp = (guide: PracticalGuideItem) => {
+    const text = encodeURIComponent(`Découvrez cette ressource du cabinet ${cabinet.name} : "${guide.title}" - ${guide.summary}`);
     window.open(`https://wa.me/?text=${text}`, '_blank');
   };
 
@@ -44,13 +51,13 @@ export const AstucesGuidesSection: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-[#059669] mb-3 shadow-sm border border-emerald-200">
             <BookOpen className="w-3.5 h-3.5 text-[#059669]" />
-            <span>Espace éducatif et ressources pratiques</span>
+            <span>{astucesMeta.homeBadge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-[#0D1B3E] tracking-tight">
-            Astuces et guides pratiques
+            {astucesMeta.homeTitle}
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#1E293B] font-medium leading-relaxed">
-            Des fiches concrètes rédigées par le psychologue clinicien : clés éducatives, désamorçage de conflits et soutien aux aidants.
+            {astucesMeta.homeSubtitle}
           </p>
         </div>
 
@@ -236,11 +243,11 @@ export const AstucesGuidesSection: React.FC = () => {
                 </button>
 
                 <button
-                  onClick={handleDownload}
+                  onClick={() => handleDownload(activeGuide)}
                   className="flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow-sm transition-colors cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Télécharger la fiche (PDF)</span>
+                  <span>{activeGuide.downloadUrl ? 'Télécharger la fiche (PDF)' : 'Imprimer / Consulter'}</span>
                 </button>
               </div>
 

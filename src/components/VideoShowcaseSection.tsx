@@ -12,17 +12,17 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { DecorativeMotifs } from './DecorativeMotifs';
+import { useSiteContent } from '../context/ContentContext';
 
 interface VideoShowcaseSectionProps {
   onNavigateTo: (page: string) => void;
 }
 
-const PRESENTATION_VIDEO_URL =
-  'https://res.cloudinary.com/didcsjie/video/upload/v1798015695/WhatsApp_Video_2026-12-20_at_22.26.24_ykblpa.mp4';
-
 export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
   onNavigateTo,
 }) => {
+  const { content } = useSiteContent();
+  const { videoShowcase } = content;
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [isMuted, setIsMuted] = useState<boolean>(true);
@@ -117,16 +117,16 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
             <div className="rounded-3xl p-7 sm:p-10 bg-white/95 backdrop-blur-md border border-white/80 shadow-soft-md space-y-5 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-[#059669] border border-emerald-200 shadow-sm">
                 <Video className="w-3.5 h-3.5 text-[#059669]" />
-                <span>Présentation vidéo</span>
+                <span>{videoShowcase.badge}</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-[#0D1B3E] tracking-tight leading-tight">
-                Découvrez nos services{' '}
-                <span className="text-[#059669]">en quelques instants</span>
+                {videoShowcase.title}{' '}
+                <span className="text-[#059669]">{videoShowcase.titleHighlight}</span>
               </h2>
 
               <p className="text-base sm:text-lg text-[#334155] font-medium leading-relaxed max-w-xl mx-auto lg:mx-0">
-                Prenez un moment pour visionner cette courte vidéo de présentation de nos services et découvrir l’accompagnement proposé par le cabinet Le Psy Herb.
+                {videoShowcase.description}
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
@@ -136,7 +136,7 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow-glow-action transition-all cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4 text-[#8EE061]" />
-                  <span>Explorer nos 9 prestations</span>
+                  <span>{videoShowcase.primaryCtaLabel}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -146,7 +146,7 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#0D1B3E] border border-emerald-200 font-bold text-xs sm:text-sm transition-colors cursor-pointer"
                 >
                   <Calendar className="w-4 h-4 text-[#059669]" />
-                  <span>Prendre un rendez-vous</span>
+                  <span>{videoShowcase.secondaryCtaLabel}</span>
                 </button>
               </div>
             </div>
@@ -179,7 +179,7 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
                   {!hasError ? (
                     <video
                       ref={videoRef}
-                      src={PRESENTATION_VIDEO_URL}
+                      src={videoShowcase.videoUrl}
                       className="w-full h-full object-cover cursor-pointer"
                       autoPlay
                       muted

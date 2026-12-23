@@ -7,6 +7,7 @@ import { AppointmentWizard } from '../components/AppointmentWizard';
 import { AstucesGuidesSection } from '../components/AstucesGuidesSection';
 import { BreathingWidget } from '../components/BreathingWidget';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { useSiteContent } from '../context/ContentContext';
 
 interface HomePageProps {
   onNavigateTo: (page: string) => void;
@@ -19,6 +20,8 @@ export const HomePage: React.FC<HomePageProps> = ({
   onSelectPrestationForBooking,
   selectedPrestation,
 }) => {
+  const { content } = useSiteContent();
+  const { cabinetSection, prestationsMeta, astucesMeta } = content;
   return (
     <div className="bg-psy-gradient min-h-screen">
       {/* 01. Hero Carousel avec images clairement visibles sans voile bleu et background dégradé vert officiel */}
@@ -37,7 +40,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={() => onNavigateTo('cabinet')}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-emerald-50 text-[#0D1B3E] font-bold text-xs sm:text-sm shadow-soft-sm hover:shadow-soft-md border border-white/60 transition-all cursor-pointer"
           >
-            <span>Découvrir la page complète du cabinet et du Dr. KONE</span>
+            <span>{cabinetSection.homeCtaLabel}</span>
             <ArrowRight className="w-4 h-4 text-[#059669]" />
           </button>
         </div>
@@ -57,7 +60,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-emerald-50 text-[#059669] font-bold text-xs sm:text-sm shadow-soft-sm hover:shadow-soft-md border border-white/60 transition-all cursor-pointer"
           >
             <Sparkles className="w-4 h-4 text-[#059669]" />
-            <span>Explorer toutes les 9 prestations en détail</span>
+            <span>{prestationsMeta.homeCtaLabel}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -76,7 +79,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={() => onNavigateTo('astuces')}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-emerald-50 text-[#0D1B3E] font-bold text-xs sm:text-sm shadow-soft-sm hover:shadow-soft-md border border-white/60 transition-all cursor-pointer"
           >
-            <span>Accéder à l'espace complet des guides et fiches PDF</span>
+            <span>{astucesMeta.homeCtaLabel}</span>
             <ArrowRight className="w-4 h-4 text-[#059669]" />
           </button>
         </div>

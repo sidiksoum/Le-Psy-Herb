@@ -5,7 +5,8 @@ import {
   MessageCircle, Calendar, CheckCircle2, ChevronRight,
   HelpCircle, Sparkles, Building
 } from 'lucide-react';
-import { CABINET_INFO } from '../data/psyHerbData';
+import { useSiteContent } from '../context/ContentContext';
+import { buildWhatsAppUrl } from '../types/siteContent';
 import { DecorativeMotifs } from '../components/DecorativeMotifs';
 
 interface CabinetPageProps {
@@ -13,26 +14,11 @@ interface CabinetPageProps {
 }
 
 export const CabinetPage: React.FC<CabinetPageProps> = ({ onNavigateTo }) => {
+  const { content } = useSiteContent();
+  const { cabinet, cabinetSection } = content;
+  const whatsappUrl = buildWhatsAppUrl(cabinet, cabinet.whatsappDefaultMessage);
   const [activeTab, setActiveTab] = useState<'approche' | 'visite' | 'ethique' | 'faq'>('approche');
-
-  const faqs = [
-    {
-      q: "Comment se déroule la première consultation au cabinet ?",
-      a: "La première séance est un entretien d'accueil et d'écoute bienveillante. Le Dr. KONE prend le temps de comprendre votre situation, vos difficultés et vos attentes, sans aucun jugement, afin de définir ensemble le cadre de suivi le plus adapté."
-    },
-    {
-      q: "Mes échanges sont-ils couverts par le secret professionnel ?",
-      a: "Absolument. Conformément au code de déontologie des psychologues, la stricte confidentialité est garantie. Aucune information médicale ou personnelle n'est partagée avec des tiers sans votre consentement explicite."
-    },
-    {
-      q: "Quelle est la durée moyenne d'une thérapie ou d'un accompagnement ?",
-      a: "La durée varie selon les objectifs : de quelques séances de ventilation ou de soutien ponctuel (3 à 5 séances) à un suivi psychothérapeutique plus approfondi pour les troubles anxieux ou les bilans complets."
-    },
-    {
-      q: "Le cabinet propose-t-il des consultations en entreprise ou à domicile ?",
-      a: "Oui. Dr. KONE intervient régulièrement en milieu professionnel pour la gestion du stress et des conflits, ainsi qu'au domicile des personnes en situation de maladie chronique ou de polyhandicap."
-    }
-  ];
+  const { pageBanner, approche, visite, ethique, faqs } = cabinetSection;
 
   return (
     <div className="bg-psy-gradient min-h-screen">
@@ -44,7 +30,7 @@ export const CabinetPage: React.FC<CabinetPageProps> = ({ onNavigateTo }) => {
       >
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <img
-            src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&w=1920&q=80"
+            src={pageBanner.bgImage}
             alt="Cadre du cabinet"
             className="w-full h-full object-cover opacity-25"
           />
@@ -63,14 +49,14 @@ export const CabinetPage: React.FC<CabinetPageProps> = ({ onNavigateTo }) => {
             <div className="lg:col-span-8 space-y-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#48C81B]/20 border border-[#48C81B] text-[#48C81B]">
                 <Award className="w-3.5 h-3.5" />
-                <span>Expertise clinique et psychopathologie</span>
+                <span>{pageBanner.badge}</span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-white">
-                Cabinet d'expertise psychologique <br />
-                <span className="text-[#48C81B]">Le Psy Herb</span>
+                {pageBanner.title} <br />
+                <span className="text-[#48C81B]">{pageBanner.titleHighlight}</span>
               </h1>
               <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-                Un lieu d'écoute chaleureux et sécurisant à Cocody Riviera 3, dédié à la prise en charge psychologique et psychopathologique de l'enfant et de l'adulte.
+                {pageBanner.description}
               </p>
 
               {/* Action Buttons - Compact & Proportionnés */}
@@ -83,7 +69,7 @@ export const CabinetPage: React.FC<CabinetPageProps> = ({ onNavigateTo }) => {
                   <span>Prendre un rendez-vous</span>
                 </button>
                 <a
-                  href={CABINET_INFO.whatsappUrl}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-emerald-400/50 backdrop-blur-md transition-all"
@@ -99,18 +85,18 @@ export const CabinetPage: React.FC<CabinetPageProps> = ({ onNavigateTo }) => {
               <div className="rounded-3xl p-5 bg-white/10 backdrop-blur-md border border-[#48C81B]/40 shadow-soft-lg text-center space-y-2">
                 <div className="w-28 h-28 rounded-full mx-auto overflow-hidden border-2 border-[#48C81B] shadow-sm">
                   <img
-                    src="https://img.magnific.com/vecteurs-premium/icone-visage-medecin-sexe-masculin-afro-americain-noir-stethoscope_768258-728.jpg"
-                    alt={CABINET_INFO.praticien.nom}
+                    src={cabinet.praticien.avatarUrl}
+                    alt={cabinet.praticien.nom}
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">{CABINET_INFO.praticien.nom}</h3>
-                  <p className="text-xs text-[#48C81B] font-semibold">{CABINET_INFO.praticien.titres}</p>
+                  <h3 className="text-base font-bold text-white">{cabinet.praticien.nom}</h3>
+                  <p className="text-xs text-[#48C81B] font-semibold">{cabinet.praticien.titres}</p>
                 </div>
                 <div className="pt-1 text-xs text-slate-300 flex items-center justify-center gap-1">
                   <MapPin className="w-3.5 h-3.5 text-[#48C81B]" />
-                  <span>Cocody, Riviera 3, Abidjan</span>
+                  <span>{cabinet.adresse}</span>
                 </div>
               </div>
             </div>
@@ -154,37 +140,23 @@ export const CabinetPage: React.FC<CabinetPageProps> = ({ onNavigateTo }) => {
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="space-y-8">
               <div className="max-w-3xl">
                 <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-[#13284C] mb-2">
-                  Une prise en charge intégrative et humaine
+                  {approche.title}
                 </h2>
                 <p className="text-sm text-[#334155] leading-relaxed">
-                  Le Dr. KONE Sionfolo Mohamed privilégie une approche qui conjugue la rigueur de la psychopathologie clinique et l'écoute psycho-corporelle.
+                  {approche.subtitle}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-6 rounded-3xl bg-white border border-emerald-200 shadow-sm space-y-2">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#059669] flex items-center justify-center font-bold text-sm">1</div>
-                  <h3 className="font-bold text-[#13284C] text-base">Compréhension globale</h3>
-                  <p className="text-xs text-[#334155] leading-relaxed">
-                    Chaque symptôme (insomnie, anxiété, échec scolaire, conflit de couple) est replacé dans son histoire singulière et familiale.
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-3xl bg-white border border-emerald-200 shadow-sm space-y-2">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#059669] flex items-center justify-center font-bold text-sm">2</div>
-                  <h3 className="font-bold text-[#13284C] text-base">Outils pragmatiques</h3>
-                  <p className="text-xs text-[#334155] leading-relaxed">
-                    Entretiens de ventilation, restructuration cognitive, protocoles de désamorçage de conflits et exercices de respiration vagale.
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-3xl bg-white border border-emerald-200 shadow-sm space-y-2">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#059669] flex items-center justify-center font-bold text-sm">3</div>
-                  <h3 className="font-bold text-[#13284C] text-base">Autonomie durable</h3>
-                  <p className="text-xs text-[#334155] leading-relaxed">
-                    Permettre au patient de développer ses propres ressources de résilience pour éviter la dépendance au suivi psychologique.
-                  </p>
-                </div>
+                {approche.steps.map((step, idx) => (
+                  <div key={idx} className="p-6 rounded-3xl bg-white border border-emerald-200 shadow-sm space-y-2">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#059669] flex items-center justify-center font-bold text-sm">{step.number}</div>
+                    <h3 className="font-bold text-[#13284C] text-base">{step.title}</h3>
+                    <p className="text-xs text-[#334155] leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
+                ))}
               </div>
             </motion.div>
           )}
@@ -194,44 +166,30 @@ export const CabinetPage: React.FC<CabinetPageProps> = ({ onNavigateTo }) => {
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="space-y-8">
               <div className="max-w-3xl">
                 <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-[#13284C] mb-2">
-                  Un environnement conçu pour le calme et la sérénité
+                  {visite.title}
                 </h2>
                 <p className="text-sm text-[#334155] leading-relaxed">
-                  Situé dans le quartier résidentiel et paisible de Cocody Riviera 3, notre cabinet offre un cocon préservé de l'agitation d'Abidjan.
+                  {visite.subtitle}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-bold text-[#13284C] text-sm">Discrétion et acoustique isolée</h4>
-                      <p className="text-xs text-[#334155]">Une salle de consultation insonorisée pour garantir la liberté totale de parole.</p>
+                  {visite.points.map((pt, idx) => (
+                    <div key={idx} className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0 mt-0.5" />
+                      <div>
+                        <h4 className="font-bold text-[#13284C] text-sm">{pt.title}</h4>
+                        <p className="text-xs text-[#334155]">{pt.description}</p>
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-bold text-[#13284C] text-sm">Espace adapté aux enfants</h4>
-                      <p className="text-xs text-[#334155]">Coin dessin, jeux symboliques et supports d'expression ludiques.</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-bold text-[#13284C] text-sm">Stationnement aisé</h4>
-                      <p className="text-xs text-[#334155]">Facilité d'accès et parking sécurisé pour nos patients à la Riviera 3.</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
 
                 <div className="rounded-3xl overflow-hidden border-2 border-emerald-200 shadow-soft-sm">
                   <img
-                    src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&w=800&q=80"
-                    alt="Cadre du cabinet Le Psy Herb"
+                    src={visite.image}
+                    alt={`Cadre du cabinet ${cabinet.name}`}
                     className="w-full h-72 object-cover"
                   />
                 </div>
@@ -244,33 +202,25 @@ export const CabinetPage: React.FC<CabinetPageProps> = ({ onNavigateTo }) => {
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               <div className="max-w-3xl">
                 <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-[#13284C] mb-2">
-                  Déontologie et secret professionnel
+                  {ethique.title}
                 </h2>
                 <p className="text-sm text-[#334155] leading-relaxed">
-                  La relation d'aide repose avant tout sur une confiance inaltérable entre le praticien et le patient.
+                  {ethique.subtitle}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div className="p-6 rounded-3xl bg-white border border-emerald-200 shadow-sm space-y-2">
-                  <div className="flex items-center gap-2 text-[#059669] font-bold text-sm">
-                    <ShieldCheck className="w-5 h-5" />
-                    <span>Secret médical inviolable</span>
+                {ethique.cards.map((card, idx) => (
+                  <div key={idx} className="p-6 rounded-3xl bg-white border border-emerald-200 shadow-sm space-y-2">
+                    <div className={`flex items-center gap-2 font-bold text-sm ${idx % 2 === 0 ? 'text-[#059669]' : 'text-blue-700'}`}>
+                      {idx % 2 === 0 ? <ShieldCheck className="w-5 h-5" /> : <Sparkles className="w-5 h-5" />}
+                      <span>{card.title}</span>
+                    </div>
+                    <p className="text-xs text-[#334155] leading-relaxed">
+                      {card.description}
+                    </p>
                   </div>
-                  <p className="text-xs text-[#334155] leading-relaxed">
-                    Tout ce qui est formulé en séance reste strictement entre vous et le psychologue.
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-3xl bg-white border border-emerald-200 shadow-sm space-y-2">
-                  <div className="flex items-center gap-2 text-blue-700 font-bold text-sm">
-                    <Sparkles className="w-5 h-5" />
-                    <span>Bienveillance et non-jugement</span>
-                  </div>
-                  <p className="text-xs text-[#334155] leading-relaxed">
-                    Chaque histoire de vie est accueillie avec respect, sans préjugé culturel, religieux ou moral.
-                  </p>
-                </div>
+                ))}
               </div>
             </motion.div>
           )}
@@ -280,16 +230,16 @@ export const CabinetPage: React.FC<CabinetPageProps> = ({ onNavigateTo }) => {
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               <div className="max-w-3xl mb-6">
                 <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-[#13284C] mb-1">
-                  Foire aux questions du cabinet
+                  {cabinetSection.faqTitle}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#334155]">
-                  Tout ce qu'il faut savoir avant de prendre votre premier rendez-vous.
+                  {cabinetSection.faqSubtitle}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {faqs.map((f, i) => (
-                  <div key={i} className="p-5 rounded-3xl bg-white border border-emerald-200 shadow-sm space-y-2">
+                  <div key={f.id || i} className="p-5 rounded-3xl bg-white border border-emerald-200 shadow-sm space-y-2">
                     <h4 className="font-bold text-[#13284C] text-sm flex items-start gap-2">
                       <span className="text-[#059669] font-black">Q.</span>
                       <span>{f.q}</span>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { TopBar } from './components/TopBar';
 import { Navbar } from './components/Navbar';
 import { HomePage } from './pages/HomePage';
@@ -11,11 +11,17 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { PWAInstallPrompt } from './components/PWAInstallPrompt';
 import { Footer } from './components/Footer';
+import { useSiteContent } from './context/ContentContext';
+import { Eye, Settings, RotateCcw } from 'lucide-react';
+
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 
 export function App() {
+  const { hasDraft, resetDraft } = useSiteContent();
+
   const getPageFromHash = () => {
     const hash = window.location.hash.replace('#', '').toLowerCase();
-    if (['cabinet', 'prestations', 'rendez-vous', 'astuces', 'contact'].includes(hash)) {
+    if (['cabinet', 'prestations', 'rendez-vous', 'astuces', 'contact', 'admin'].includes(hash)) {
       return hash;
     }
     return 'home';
@@ -46,8 +52,53 @@ export function App() {
     setSelectedPrestation(prestationTitle);
   };
 
+  if (currentPage === 'admin') {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[#F0FDF4] flex items-center justify-center p-6">
+            <div className="text-center space-y-2">
+              <div className="w-10 h-10 border-4 border-[#059669] border-t-transparent rounded-full animate-spin mx-auto" />
+              <p className="text-sm font-bold text-[#0D1B3E]">Chargement du tableau de bord...</p>
+            </div>
+          </div>
+        }
+      >
+        <AdminPage onExitToSite={(page = 'home') => handleNavigate(page)} />
+      </Suspense>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-psy-gradient text-[#1E293B] font-sans selection:bg-[#059669] selection:text-white">
+      {/* Bandeau d'aperçu brouillon visible uniquement si l'admin a des modifications non publiées */}
+      {hasDraft && (
+        <div className="bg-[#0D1B3E] text-white px-4 py-2 text-xs border-b border-[#8EE061]/50 z-[60]">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-semibold">
+              <Eye className="w-4 h-4 text-[#8EE061]" />
+              <span>Aperçu brouillon actif — ces modifications ne sont pas encore publiées en ligne.</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => handleNavigate('admin')}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#059669] hover:bg-[#047857] text-white font-bold cursor-pointer"
+              >
+                <Settings className="w-3.5 h-3.5" />
+                <span>Retour à l'admin</span>
+              </button>
+              <button
+                onClick={resetDraft}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Annuler le brouillon</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 01. Barre supérieure informative */}
       <TopBar />
 
@@ -97,13 +148,13 @@ export function App() {
       {/* 04. Pied de page institutionnel */}
       <Footer onNavigate={handleNavigate} />
 
-      {/* 05. Barre de navigation mobile inférieure (style application smartphone) */}
+      {/* 05. Barre de navigation mobile inférieure */}
       <MobileBottomNav
         currentPage={currentPage}
         onNavigate={handleNavigate}
       />
 
-      {/* 06. Bouton Flottant WhatsApp - positionné au-dessus de la barre de navigation sur mobile */}
+      {/* 06. Bouton Flottant WhatsApp */}
       <FloatingWhatsApp
         onOpenBooking={() => handleNavigate('rendez-vous')}
       />

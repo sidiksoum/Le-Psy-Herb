@@ -5,7 +5,8 @@ import {
   TrendingUp, Accessibility, HeartPulse, Users, HeartHandshake,
   Search, Calendar, MessageCircle, ChevronRight, Clock, MapPin, Check, Sparkles, X, ArrowRight
 } from 'lucide-react';
-import { PRESTATIONS_DATA, Prestation } from '../data/psyHerbData';
+import { useSiteContent } from '../context/ContentContext';
+import { buildWhatsAppUrl, PrestationItem } from '../types/siteContent';
 import { DecorativeMotifs } from '../components/DecorativeMotifs';
 
 interface PrestationsPageProps {
@@ -17,12 +18,16 @@ export const PrestationsPage: React.FC<PrestationsPageProps> = ({
   onNavigateTo,
   onSelectPrestationForBooking,
 }) => {
+  const { content } = useSiteContent();
+  const { prestations, prestationsMeta, cabinet } = content;
+  const { pageBanner } = prestationsMeta;
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'enfant' | 'adulte' | 'entreprise' | 'special'>('all');
-  const [activeModalPrestation, setActiveModalPrestation] = useState<Prestation | null>(null);
+  const [activeModalPrestation, setActiveModalPrestation] = useState<PrestationItem | null>(null);
 
   const filterTabs = [
-    { id: 'all', label: 'Toutes les 9 prestations' },
+    { id: 'all', label: `Toutes les ${prestations.length} prestations` },
     { id: 'enfant', label: 'Enfants, couples et famille' },
     { id: 'adulte', label: 'Adultes et psychothérapie' },
     { id: 'entreprise', label: 'Entreprises et cadres' },
@@ -30,7 +35,7 @@ export const PrestationsPage: React.FC<PrestationsPageProps> = ({
   ];
 
   const getFilteredPrestations = () => {
-    return PRESTATIONS_DATA.filter((p) => {
+    return prestations.filter((p) => {
       const matchSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.shortDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.publicCible.toLowerCase().includes(searchQuery.toLowerCase());
@@ -80,7 +85,7 @@ export const PrestationsPage: React.FC<PrestationsPageProps> = ({
       >
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <img
-            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1920&q=80"
+            src={pageBanner.bgImage}
             alt="Nos Prestations"
             className="w-full h-full object-cover opacity-25"
           />
@@ -96,14 +101,14 @@ export const PrestationsPage: React.FC<PrestationsPageProps> = ({
 
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#48C81B]/20 border border-[#48C81B] text-[#48C81B]">
-              <span>Prise en charge clinique structurée</span>
+              <span>{pageBanner.badge}</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-white">
-              Nos 9 prestations : <br />
-              <span className="text-[#48C81B]">Un parcours thérapeutique clair</span>
+              {pageBanner.title} <br />
+              <span className="text-[#48C81B]">{pageBanner.titleHighlight}</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Consultez les détails, déroulements et publics concernés pour chaque soin. Réservez directement en ligne ou échangez avec le secrétariat sur WhatsApp.
+              {pageBanner.description}
             </p>
           </div>
         </div>
@@ -228,7 +233,7 @@ export const PrestationsPage: React.FC<PrestationsPageProps> = ({
                   </button>
 
                   <a
-                    href={`https://wa.me/2250777285102?text=${encodeURIComponent(`Bonjour Dr. KONE, je souhaite me renseigner sur la prestation : ${prestation.title}`)}`}
+                    href={buildWhatsAppUrl(cabinet, `Bonjour Dr. KONE, je souhaite me renseigner sur la prestation : ${prestation.title}`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-300 text-xs font-bold transition-colors"
@@ -311,13 +316,13 @@ export const PrestationsPage: React.FC<PrestationsPageProps> = ({
 
                 <div className="p-2.5 rounded-xl bg-emerald-50 text-[11px] text-emerald-900 flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#059669] shrink-0" />
-                  <span>Consultations assurées personnellement par Dr. KONE Sionfolo Mohamed.</span>
+                  <span>{prestationsMeta.bookingNote}</span>
                 </div>
               </div>
 
               <div className="mt-5 pt-3 border-t border-emerald-100 flex flex-col sm:flex-row gap-2.5 justify-end">
                 <a
-                  href={`https://wa.me/2250777285102?text=${encodeURIComponent(`Bonjour Dr. KONE, je souhaite échanger au sujet de la prestation : ${activeModalPrestation.title}`)}`}
+                  href={buildWhatsAppUrl(cabinet, `Bonjour Dr. KONE, je souhaite échanger au sujet de la prestation : ${activeModalPrestation.title}`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-emerald-900 font-bold text-xs border border-emerald-300 hover:bg-emerald-50 transition-colors"
