@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T10:16:24.301Z",
+  "updatedAt": "2026-12-23T10:17:21.723Z",
   "cabinet": {
     "name": "Le Psy Herb",
     "brandPrefix": "Le Psy",
@@ -24,7 +24,7 @@
     "whatsappDefaultMessage": "Bonjour Dr. KONE, je vous contacte depuis le site Le Psy Herb pour une demande d'information ou prise de rendez-vous.",
     "email": "sionfolok@gmail.com",
     "horaires": "Lundi au samedi : 08h00 – 19h00 (sur rendez-vous)",
-    "horairesCourt": "Lundi – samedi : 08h – 19h",
+    "horairesCourt": "Lundi – samedi : 08h – 18h",
     "statutOuvert": "Cabinet ouvert • Consultations sur rendez-vous",
     "googleMapsUrl": "https://maps.google.com/?q=Cocody+Riviera+3+Abidjan",
     "accessDescription": "Le cabinet est situé à Cocody Riviera 3, dans un quartier calme, discret et sécurisé. Accessible facilement en véhicule personnel (stationnement disponible) ou en VTC / Taxi.",
