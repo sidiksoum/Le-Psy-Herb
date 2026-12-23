@@ -9,6 +9,25 @@ import {
   readJsonBody,
 } from './_session.js';
 
+function checkCloudinaryConfigured(): boolean {
+  if (
+    process.env.CLOUDINARY_CLOUD_NAME?.trim() &&
+    process.env.CLOUDINARY_API_KEY?.trim() &&
+    process.env.CLOUDINARY_API_SECRET?.trim()
+  ) {
+    return true;
+  }
+  return Boolean(process.env.CLOUDINARY_URL?.trim());
+}
+
+function checkAnalyticsConfigured(): boolean {
+  return Boolean(
+    (process.env.UPSTASH_REDIS_REST_URL?.trim() &&
+      process.env.UPSTASH_REDIS_REST_TOKEN?.trim()) ||
+      (process.env.KV_REST_API_URL?.trim() && process.env.KV_REST_API_TOKEN?.trim())
+  );
+}
+
 export default async function handler(req: VercelReq, res: VercelRes) {
   res.setHeader('Cache-Control', 'no-store');
 
@@ -16,6 +35,8 @@ export default async function handler(req: VercelReq, res: VercelRes) {
   const githubConfigured = Boolean(
     process.env.GITHUB_TOKEN?.trim() && process.env.GITHUB_REPO?.trim()
   );
+  const cloudinaryConfigured = checkCloudinaryConfigured();
+  const analyticsConfigured = checkAnalyticsConfigured();
 
   // Vérifier la session actuelle
   if (req.method === 'GET') {
@@ -23,6 +44,8 @@ export default async function handler(req: VercelReq, res: VercelRes) {
       authenticated: isAuthenticated(req),
       authConfigured: Boolean(adminPassword),
       githubConfigured,
+      cloudinaryConfigured,
+      analyticsConfigured,
     });
   }
 
@@ -63,6 +86,8 @@ export default async function handler(req: VercelReq, res: VercelRes) {
       ok: true,
       authenticated: true,
       githubConfigured,
+      cloudinaryConfigured,
+      analyticsConfigured,
     });
   }
 

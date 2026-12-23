@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { buildWhatsAppUrl } from '../types/siteContent';
+import { trackEvent } from '../lib/analytics';
 import { DecorativeMotifs } from '../components/DecorativeMotifs';
 
 interface ContactPageProps {
@@ -32,6 +33,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
   const handleSendWhatsApp = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!name || !contactInfo || !message) return;
+    trackEvent('contact_submit_whatsapp', { label: 'Formulaire Contact' });
     const whatsappMsg = `Bonjour Dr. KONE (Cabinet ${cabinet.name}),\nMessage depuis le site :\n• Nom : ${name}\n• Coordonnées : ${contactInfo}\n• Message : ${message}`;
     window.open(buildWhatsAppUrl(cabinet, whatsappMsg), '_blank');
     setSent(true);
@@ -41,6 +43,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
   const handleSendEmail = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!name || !contactInfo || !message) return;
+    trackEvent('contact_submit_email', { label: 'Formulaire Contact' });
     const subject = `Message de contact : ${name}`;
     const body = `Bonjour ${cabinet.praticien.nom},\n\nVous avez reçu une prise de contact depuis le site ${cabinet.name} :\n\n• Nom et prénom : ${name}\n• Coordonnées : ${contactInfo}\n• Message :\n${message}\n\nBien cordialement,\n${name}`;
     window.location.href = `mailto:${cabinet.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -120,7 +123,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
                   </div>
                   <div>
                     <strong className="text-[#13284C] block">Appel et WhatsApp :</strong>
-                    <a href={`tel:${cabinet.telephoneRaw}`} className="text-[#059669] font-bold hover:underline">
+                    <a href={`tel:${cabinet.telephoneRaw}`} onClick={() => trackEvent('phone_click', { label: 'Page Contact' })} className="text-[#059669] font-bold hover:underline">
                       {cabinet.telephone}
                     </a>
                   </div>
@@ -132,7 +135,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
                   </div>
                   <div>
                     <strong className="text-[#13284C] block">Adresse électronique :</strong>
-                    <a href={`mailto:${cabinet.email}`} className="text-[#059669] font-semibold hover:underline">
+                    <a href={`mailto:${cabinet.email}`} onClick={() => trackEvent('email_click', { label: 'Page Contact' })} className="text-[#059669] font-semibold hover:underline">
                       {cabinet.email}
                     </a>
                   </div>
@@ -163,6 +166,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateTo }) => {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', { label: 'Page Contact' })}
                   className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-[#059669]" />

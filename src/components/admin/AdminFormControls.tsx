@@ -1,6 +1,7 @@
-import React from 'react';
-import { Plus, Trash2, ArrowUp, ArrowDown } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Plus, Trash2, ArrowUp, ArrowDown, Upload, CheckCircle2, AlertCircle } from 'lucide-react';
 import { PageBannerContent } from '../../types/siteContent';
+import { uploadToCloudinary } from '../../lib/cloudinaryUpload';
 
 export const SectionCard: React.FC<{
   title: string;
@@ -121,33 +122,111 @@ export const ImageUrlField: React.FC<{
   onChange: (val: string) => void;
   hint?: string;
   rounded?: boolean;
-}> = ({ label, value, onChange, hint, rounded = false }) => (
-  <div className="space-y-2">
-    <TextInput
-      label={label}
-      value={value}
-      onChange={onChange}
-      placeholder="https://..."
-      type="url"
-      hint={hint}
-    />
-    {value && (
-      <div className="flex items-center gap-3 p-2 rounded-xl bg-emerald-50/70 border border-emerald-100">
-        <img
-          src={value}
-          alt={label}
-          className={`w-16 h-12 object-cover border border-emerald-200 bg-white shrink-0 ${
-            rounded ? 'rounded-full w-12 h-12' : 'rounded-lg'
-          }`}
-          onError={(e) => {
-            (e.currentTarget as HTMLImageElement).style.opacity = '0.25';
-          }}
+  folder?: string;
+}> = ({ label, value, onChange, hint, rounded = false, folder = 'images' }) => {
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [error, setError] = useState('');
+  const [uploadedOk, setUploadedOk] = useState(false);
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setError('');
+    setUploadedOk(false);
+    setUploading(true);
+    setProgress(0);
+    try {
+      const result = await uploadToCloudinary(file, {
+        resourceType: 'image',
+        folder,
+        onProgress: setProgress,
+      });
+      onChange(result.secureUrl);
+      setUploadedOk(true);
+      setTimeout(() => setUploadedOk(false), 3500);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erreur lors du téléversement.');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-end gap-2">
+        <div className="flex-1 min-w-0">
+          <TextInput
+            label={label}
+            value={value}
+            onChange={onChange}
+            placeholder="https://res.cloudinary.com/..."
+            type="url"
+            hint={hint}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => inputRef.current?.click()}
+          disabled={uploading}
+          className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] disabled:opacity-60 text-white text-xs font-bold shrink-0 cursor-pointer transition-colors"
+          title="Téléverser une image sur Cloudinary"
+        >
+          <Upload className="w-3.5 h-3.5" />
+          <span>{uploading ? `${progress}%` : 'Téléverser'}</span>
+        </button>
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleFileChange}
+          className="hidden"
         />
-        <span className="text-[11px] text-[#334155] truncate">Aperçu de l’image</span>
       </div>
-    )}
-  </div>
-);
+
+      {uploading && (
+        <div className="w-full h-1.5 rounded-full bg-emerald-100 overflow-hidden">
+          <div
+            className="h-full bg-[#059669] transition-all duration-150"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      )}
+
+      {error && (
+        <p className="text-[11px] font-semibold text-rose-600 flex items-center gap-1">
+          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+          <span>{error}</span>
+        </p>
+      )}
+
+      {uploadedOk && (
+        <p className="text-[11px] font-bold text-[#059669] flex items-center gap-1">
+          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+          <span>Image téléversée sur Cloudinary — pensez à cliquer sur Publier !</span>
+        </p>
+      )}
+
+      {value && (
+        <div className="flex items-center gap-3 p-2 rounded-xl bg-emerald-50/70 border border-emerald-100">
+          <img
+            src={value}
+            alt={label}
+            className={`w-16 h-12 object-cover border border-emerald-200 bg-white shrink-0 ${
+              rounded ? 'rounded-full w-12 h-12' : 'rounded-lg'
+            }`}
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).style.opacity = '0.25';
+            }}
+          />
+          <span className="text-[11px] text-[#334155] truncate">Aperçu de l’image</span>
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const StringListEditor: React.FC<{
   label: string;

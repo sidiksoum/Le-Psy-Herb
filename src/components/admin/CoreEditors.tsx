@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Plus, ChevronDown, ChevronUp, Video } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { Plus, ChevronDown, ChevronUp, Video, Upload, CheckCircle2, AlertCircle } from 'lucide-react';
+import { uploadToCloudinary } from '../../lib/cloudinaryUpload';
 import {
   SiteContent,
   HeroSlideContent,
@@ -321,23 +322,103 @@ export const HeroEditor: React.FC<EditorProps> = ({ content, onChange }) => {
 
 export const VideoEditor: React.FC<EditorProps> = ({ content, onChange }) => {
   const { videoShowcase } = content;
+  const videoInputRef = useRef<HTMLInputElement | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [uploadError, setUploadError] = useState('');
+  const [uploadOk, setUploadOk] = useState(false);
+
   const setVideo = (patch: Partial<SiteContent['videoShowcase']>) =>
     onChange((prev) => ({ ...prev, videoShowcase: { ...prev.videoShowcase, ...patch } }));
+
+  const handleVideoFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setUploadError('');
+    setUploadOk(false);
+    setUploading(true);
+    setProgress(0);
+    try {
+      const res = await uploadToCloudinary(file, {
+        resourceType: 'video',
+        folder: 'videos',
+        onProgress: setProgress,
+      });
+      setVideo({ videoUrl: res.secureUrl });
+      setUploadOk(true);
+      setTimeout(() => setUploadOk(false), 4500);
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : 'Erreur lors du téléversement vidéo.');
+    } finally {
+      setUploading(false);
+    }
+  };
 
   return (
     <SectionCard
       title="Section vidéo de présentation (page d'accueil)"
-      description="Affichée entre le carrousel d'accueil et la section Cabinet dans un mockup mobile vertical."
+      description="Affichée entre le carrousel d'accueil et la section Cabinet dans un mockup mobile vertical. Téléversez directement sur Cloudinary ou collez un lien MP4."
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-8 space-y-4">
-          <TextInput
-            label="URL de la vidéo (MP4 / Cloudinary)"
-            value={videoShowcase.videoUrl}
-            onChange={(v) => setVideo({ videoUrl: v })}
-            type="url"
-            hint="Collez le lien direct MP4 de Cloudinary ou d'un autre hébergeur."
-          />
+          <div className="space-y-2">
+            <div className="flex flex-col sm:flex-row sm:items-end gap-2">
+              <div className="flex-1 min-w-0">
+                <TextInput
+                  label="URL de la vidéo (MP4 / Cloudinary)"
+                  value={videoShowcase.videoUrl}
+                  onChange={(v) => setVideo({ videoUrl: v })}
+                  type="url"
+                  hint="Format portrait 9:16 recommandé (MP4, MOV ou WebM, max 100 Mo)."
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => videoInputRef.current?.click()}
+                disabled={uploading}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] disabled:opacity-60 text-white text-xs font-bold shrink-0 cursor-pointer transition-colors"
+              >
+                <Upload className="w-4 h-4" />
+                <span>{uploading ? `Envoi ${progress}%` : 'Téléverser une vidéo'}</span>
+              </button>
+              <input
+                ref={videoInputRef}
+                type="file"
+                accept="video/*"
+                onChange={handleVideoFile}
+                className="hidden"
+              />
+            </div>
+
+            {uploading && (
+              <div className="space-y-1">
+                <div className="w-full h-2 rounded-full bg-emerald-100 overflow-hidden">
+                  <div
+                    className="h-full bg-[#059669] transition-all duration-150"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+                <p className="text-[11px] font-semibold text-[#059669]">
+                  Téléversement direct vers Cloudinary… {progress}%
+                </p>
+              </div>
+            )}
+
+            {uploadError && (
+              <p className="text-xs font-semibold text-rose-600 flex items-center gap-1.5">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{uploadError}</span>
+              </p>
+            )}
+
+            {uploadOk && (
+              <p className="text-xs font-bold text-[#059669] flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>Vidéo enregistrée sur Cloudinary ! Cliquez sur « Publier » pour la mettre en ligne.</span>
+              </p>
+            )}
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <TextInput label="Badge" value={videoShowcase.badge} onChange={(v) => setVideo({ badge: v })} />
             <TextInput label="Titre" value={videoShowcase.title} onChange={(v) => setVideo({ title: v })} />

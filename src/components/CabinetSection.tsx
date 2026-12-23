@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { UserCheck, Users, MapPin, ShieldCheck, Phone, MessageCircle, Award, CheckCircle } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { buildWhatsAppUrl, CabinetPillar } from '../types/siteContent';
+import { trackEvent } from '../lib/analytics';
 import { DecorativeMotifs } from './DecorativeMotifs';
 
 const getPillarIcon = (iconName: CabinetPillar['iconName']) => {
@@ -81,6 +82,7 @@ export const CabinetSection: React.FC = () => {
               <div className="mt-5 flex gap-2">
                 <a
                   href={`tel:${cabinet.telephoneRaw}`}
+                  onClick={() => trackEvent('phone_click', { label: 'Section Cabinet' })}
                   className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#0D1B3E] font-bold text-xs border border-emerald-200 transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#059669]" />
@@ -90,6 +92,7 @@ export const CabinetSection: React.FC = () => {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', { label: 'Section Cabinet' })}
                   className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow-sm transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />

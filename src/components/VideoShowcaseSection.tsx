@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { DecorativeMotifs } from './DecorativeMotifs';
 import { useSiteContent } from '../context/ContentContext';
+import { trackEvent } from '../lib/analytics';
 
 interface VideoShowcaseSectionProps {
   onNavigateTo: (page: string) => void;
@@ -56,6 +57,7 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
+      trackEvent('video_play', { label: 'Accueil mockup' });
       video.play().catch(() => setIsPlaying(false));
     } else {
       video.pause();
@@ -68,6 +70,9 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
     if (!video) return;
     video.muted = !video.muted;
     setIsMuted(video.muted);
+    if (!video.muted) {
+      trackEvent('video_unmute', { label: 'Accueil mockup' });
+    }
     if (!video.muted && video.paused) {
       video.play().catch(() => setIsPlaying(false));
     }

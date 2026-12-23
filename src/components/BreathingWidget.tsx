@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Pause, RotateCcw, Heart, ShieldCheck, Sparkles } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
+import { trackEvent } from '../lib/analytics';
 import { DecorativeMotifs } from './DecorativeMotifs';
 
 export const BreathingWidget: React.FC = () => {
@@ -152,7 +153,10 @@ export const BreathingWidget: React.FC = () => {
 
             <div className="flex items-center gap-3">
               <button
-                onClick={() => setIsActive(!isActive)}
+                onClick={() => {
+                  if (!isActive) trackEvent('breathing_start', { label: 'Cohérence cardiaque' });
+                  setIsActive(!isActive);
+                }}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-sm ${
                   isActive
                     ? 'bg-emerald-100 text-[#0D1B3E] hover:bg-emerald-200 border border-emerald-300'

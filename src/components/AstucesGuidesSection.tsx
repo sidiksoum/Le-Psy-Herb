@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, Download, Share2, Clock, CheckCircle2, X, MessageCircle, FileText, CheckSquare, Sparkles } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { PracticalGuideItem } from '../types/siteContent';
+import { trackEvent } from '../lib/analytics';
 import { DecorativeMotifs } from './DecorativeMotifs';
 
 export const AstucesGuidesSection: React.FC = () => {
@@ -27,6 +28,7 @@ export const AstucesGuidesSection: React.FC = () => {
     : guides.filter((g) => g.theme === selectedTheme);
 
   const handleDownload = (guide: PracticalGuideItem) => {
+    trackEvent('guide_download', { label: guide.title });
     if (guide.downloadUrl && guide.downloadUrl.trim()) {
       window.open(guide.downloadUrl.trim(), '_blank', 'noopener,noreferrer');
       return;
@@ -36,6 +38,7 @@ export const AstucesGuidesSection: React.FC = () => {
   };
 
   const shareViaWhatsApp = (guide: PracticalGuideItem) => {
+    trackEvent('guide_share', { label: guide.title });
     const text = encodeURIComponent(`Découvrez cette ressource du cabinet ${cabinet.name} : "${guide.title}" - ${guide.summary}`);
     window.open(`https://wa.me/?text=${text}`, '_blank');
   };
@@ -146,7 +149,10 @@ export const AstucesGuidesSection: React.FC = () => {
                 {/* Card Actions */}
                 <div className="pt-2.5 border-t border-emerald-100 flex items-center justify-between gap-2">
                   <button
-                    onClick={() => setActiveGuide(guide)}
+                    onClick={() => {
+                      trackEvent('guide_open', { label: guide.title });
+                      setActiveGuide(guide);
+                    }}
                     className="flex-1 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#059669] text-xs font-bold transition-colors cursor-pointer text-center"
                   >
                     Lire la fiche

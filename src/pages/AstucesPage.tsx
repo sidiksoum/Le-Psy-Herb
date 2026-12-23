@@ -3,6 +3,7 @@ import { AstucesGuidesSection } from '../components/AstucesGuidesSection';
 import { ChevronRight, BookOpen } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { buildWhatsAppUrl } from '../types/siteContent';
+import { trackEvent } from '../lib/analytics';
 
 interface AstucesPageProps {
   onNavigateTo: (page: string) => void;
@@ -79,6 +80,7 @@ export const AstucesPage: React.FC<AstucesPageProps> = ({ onNavigateTo }) => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { label: 'Page Astuces' })}
               className="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/30 transition-all text-center"
             >
               WhatsApp ({cabinet.telephone})

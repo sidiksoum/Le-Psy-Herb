@@ -2,6 +2,7 @@ import React from 'react';
 import { Phone, MapPin, Mail, Clock } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { buildWhatsAppUrl } from '../types/siteContent';
+import { trackEvent } from '../lib/analytics';
 
 export const TopBar: React.FC = () => {
   const { content } = useSiteContent();
@@ -19,6 +20,7 @@ export const TopBar: React.FC = () => {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { label: 'TopBar' })}
             className="flex items-center gap-1.5 hover:text-[#8EE061] transition-colors"
           >
             <Phone className="w-3.5 h-3.5 text-[#8EE061]" />
@@ -30,6 +32,7 @@ export const TopBar: React.FC = () => {
           </div>
           <a
             href={`mailto:${cabinet.email}`}
+            onClick={() => trackEvent('email_click', { label: 'TopBar' })}
             className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
           >
             <Mail className="w-3.5 h-3.5" />

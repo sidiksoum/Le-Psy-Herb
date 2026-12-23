@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { buildWhatsAppUrl, PrestationItem } from '../types/siteContent';
+import { trackEvent } from '../lib/analytics';
 import { DecorativeMotifs } from './DecorativeMotifs';
 
 interface PrestationsSectionProps {
@@ -129,7 +130,10 @@ export const PrestationsSection: React.FC<PrestationsSectionProps> = ({
               {/* Card Footer Actions */}
               <div className="pt-3 border-t border-emerald-100 space-y-2">
                 <button
-                  onClick={() => setSelectedPrestation(prestation)}
+                  onClick={() => {
+                    trackEvent('prestation_view', { label: prestation.title });
+                    setSelectedPrestation(prestation);
+                  }}
                   className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#059669] text-xs font-bold transition-colors cursor-pointer"
                 >
                   <span>Détails et déroulement</span>
@@ -149,6 +153,7 @@ export const PrestationsSection: React.FC<PrestationsSectionProps> = ({
                     href={getWhatsAppPrestationLink(prestation.title)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('whatsapp_click', { label: 'Carte prestation' })}
                     className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold transition-colors"
                   >
                     <MessageCircle className="w-3.5 h-3.5 text-[#059669]" />

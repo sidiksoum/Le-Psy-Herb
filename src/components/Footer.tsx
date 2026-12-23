@@ -2,6 +2,7 @@ import React from 'react';
 import { MapPin, Phone, Mail, Clock, ShieldCheck, Heart, ExternalLink, Calendar, MessageCircle, Lock } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { buildWhatsAppUrl } from '../types/siteContent';
+import { trackEvent } from '../lib/analytics';
 
 interface FooterProps {
   onNavigate?: (page: string) => void;
@@ -58,6 +59,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { label: 'Footer' })}
               className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-colors shadow-sm"
             >
               <MessageCircle className="w-4 h-4 text-white" />
@@ -151,11 +153,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="w-4 h-4 text-white shrink-0 mt-0.5" />
-                <a href={`mailto:${cabinet.email}`} className="hover:underline text-slate-200">{cabinet.email}</a>
+                <a href={`mailto:${cabinet.email}`} onClick={() => trackEvent('email_click', { label: 'Footer' })} className="hover:underline text-slate-200">{cabinet.email}</a>
               </li>
               <li className="flex items-start gap-2">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <a href={`tel:${cabinet.telephoneRaw}`} className="hover:underline font-bold text-white">
+                <a href={`tel:${cabinet.telephoneRaw}`} onClick={() => trackEvent('phone_click', { label: 'Footer' })} className="hover:underline font-bold text-white">
                   {cabinet.telephone}
                 </a>
               </li>

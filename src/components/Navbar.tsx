@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Calendar, MessageCircle, Home } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { buildWhatsAppUrl } from '../types/siteContent';
+import { trackEvent } from '../lib/analytics';
 
 interface NavbarProps {
   currentPage: string;
@@ -95,6 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { label: 'Navbar desktop' })}
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-sm shrink-0"
               title="Discuter sur WhatsApp"
             >
@@ -118,6 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { label: 'Navbar mobile' })}
               className="p-2 rounded-xl bg-emerald-50 text-[#059669] border border-emerald-300 sm:hidden"
               aria-label="WhatsApp"
             >
@@ -180,7 +183,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => {
+                  trackEvent('whatsapp_click', { label: 'Menu mobile' });
+                  setMobileMenuOpen(false);
+                }}
                 className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-50 text-emerald-900 border border-emerald-300 rounded-xl text-xs font-bold"
               >
                 <MessageCircle className="w-4 h-4 text-[#059669]" />

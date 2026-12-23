@@ -12,6 +12,7 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { PWAInstallPrompt } from './components/PWAInstallPrompt';
 import { Footer } from './components/Footer';
 import { useSiteContent } from './context/ContentContext';
+import { trackEvent, trackPageView } from './lib/analytics';
 import { Eye, Settings, RotateCcw } from 'lucide-react';
 
 const AdminPage = lazy(() => import('./pages/AdminPage'));
@@ -42,7 +43,14 @@ export function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  useEffect(() => {
+    trackPageView(currentPage);
+  }, [currentPage]);
+
   const handleNavigate = (page: string) => {
+    if (page === 'rendez-vous') {
+      trackEvent('rdv_click', { page: currentPage, label: currentPage });
+    }
     setCurrentPage(page);
     window.location.hash = page === 'home' ? '' : page;
     window.scrollTo({ top: 0, behavior: 'smooth' });

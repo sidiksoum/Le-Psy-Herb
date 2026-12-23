@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Calendar, MessageCircle, Sparkles, Shield, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { buildWhatsAppUrl } from '../types/siteContent';
+import { trackEvent } from '../lib/analytics';
 import { DecorativeMotifs } from './DecorativeMotifs';
 
 interface HeroCarouselProps {
@@ -111,6 +112,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onNavigateTo }) => {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('whatsapp_click', { label: 'Hero Carrousel' })}
                     className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-6 py-4 sm:py-3 rounded-2xl sm:rounded-xl bg-white hover:bg-emerald-50 text-[#059669] font-black text-base sm:text-sm border-2 border-[#059669] shadow-xl shadow-emerald-950/20 transition-all"
                   >
                     <MessageCircle className="w-5 h-5 sm:w-4 sm:h-4 text-[#059669]" />

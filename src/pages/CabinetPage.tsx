@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { buildWhatsAppUrl } from '../types/siteContent';
+import { trackEvent } from '../lib/analytics';
 import { DecorativeMotifs } from '../components/DecorativeMotifs';
 
 interface CabinetPageProps {
@@ -72,6 +73,7 @@ export const CabinetPage: React.FC<CabinetPageProps> = ({ onNavigateTo }) => {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', { label: 'Page Cabinet' })}
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-emerald-400/50 backdrop-blur-md transition-all"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-400" />

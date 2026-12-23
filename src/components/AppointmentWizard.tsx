@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, CheckCircle2, User, Phone, MessageCircle, Send, Sparkles, Building, Home, Briefcase, Mail, ExternalLink, ArrowLeft } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { buildWhatsAppUrl } from '../types/siteContent';
+import { trackEvent } from '../lib/analytics';
 import { DecorativeMotifs } from './DecorativeMotifs';
 
 interface AppointmentWizardProps {
@@ -485,6 +486,7 @@ ${fullName}`;
                         href={generateWhatsAppConfirmationLink()}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackEvent('rdv_submit_whatsapp', { label: selectedPrestation })}
                         className="group flex flex-col items-center text-center p-4 rounded-2xl bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-md hover:shadow-lg hover:brightness-105 transition-all transform hover:-translate-y-0.5 cursor-pointer"
                       >
                         <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
@@ -505,6 +507,7 @@ ${fullName}`;
                       {/* Option 2: Email */}
                       <a
                         href={generateEmailConfirmationLink()}
+                        onClick={() => trackEvent('rdv_submit_email', { label: selectedPrestation })}
                         className="group flex flex-col items-center text-center p-4 rounded-2xl bg-gradient-to-br from-[#0D1B3E] to-[#1E3A8A] text-white shadow-md hover:shadow-lg hover:brightness-105 transition-all transform hover:-translate-y-0.5 cursor-pointer"
                       >
                         <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">

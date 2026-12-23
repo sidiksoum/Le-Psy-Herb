@@ -19,9 +19,11 @@ import {
   CheckCircle2,
   AlertCircle,
   RotateCcw,
+  BarChart3,
 } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { SiteContent } from '../types/siteContent';
+import { StatsDashboard } from '../components/admin/StatsDashboard';
 import {
   GeneralEditor,
   NavigationEditor,
@@ -39,6 +41,7 @@ import {
 } from '../components/admin/ContentEditors';
 
 type AdminTab =
+  | 'stats'
   | 'general'
   | 'navigation'
   | 'hero'
@@ -56,6 +59,7 @@ interface AdminPageProps {
 }
 
 const MENU_ITEMS: { id: AdminTab; label: string; group: string; icon: React.ReactNode; previewPage: string }[] = [
+  { id: 'stats', label: 'Statistiques & Trafic', group: 'Tableau de bord', icon: <BarChart3 className="w-4 h-4" />, previewPage: 'home' },
   { id: 'general', label: 'Général & Coordonnées', group: 'Configuration', icon: <Building2 className="w-4 h-4" />, previewPage: 'home' },
   { id: 'navigation', label: 'Menu & Pied de page', group: 'Configuration', icon: <Compass className="w-4 h-4" />, previewPage: 'home' },
   { id: 'hero', label: 'Carrousel Hero', group: 'Page d’accueil', icon: <ImageIcon className="w-4 h-4" />, previewPage: 'home' },
@@ -76,13 +80,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onExitToSite }) => {
   const [authenticated, setAuthenticated] = useState(false);
   const [authConfigured, setAuthConfigured] = useState<boolean | null>(null);
   const [githubConfigured, setGithubConfigured] = useState<boolean | null>(null);
+  const [cloudinaryConfigured, setCloudinaryConfigured] = useState<boolean | null>(null);
+  const [analyticsConfigured, setAnalyticsConfigured] = useState<boolean | null>(null);
   const [apiAvailable, setApiAvailable] = useState(true);
 
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<AdminTab>('general');
+  const [activeTab, setActiveTab] = useState<AdminTab>('stats');
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   const [isPublishing, setIsPublishing] = useState(false);
@@ -111,11 +117,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onExitToSite }) => {
           authenticated?: boolean;
           authConfigured?: boolean;
           githubConfigured?: boolean;
+          cloudinaryConfigured?: boolean;
+          analyticsConfigured?: boolean;
         };
         if (!cancelled) {
           setAuthenticated(Boolean(data.authenticated));
           setAuthConfigured(Boolean(data.authConfigured));
           setGithubConfigured(Boolean(data.githubConfigured));
+          setCloudinaryConfigured(Boolean(data.cloudinaryConfigured));
+          setAnalyticsConfigured(Boolean(data.analyticsConfigured));
           setCheckingAuth(false);
         }
       } catch {
@@ -145,6 +155,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onExitToSite }) => {
       const data = (await res.json().catch(() => ({}))) as {
         authenticated?: boolean;
         githubConfigured?: boolean;
+        cloudinaryConfigured?: boolean;
+        analyticsConfigured?: boolean;
         error?: string;
       };
       if (!res.ok) {
@@ -153,6 +165,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onExitToSite }) => {
       }
       setAuthenticated(true);
       setGithubConfigured(Boolean(data.githubConfigured));
+      setCloudinaryConfigured(Boolean(data.cloudinaryConfigured));
+      setAnalyticsConfigured(Boolean(data.analyticsConfigured));
       setPassword('');
     } catch {
       setLoginError("Impossible de joindre le serveur d'authentification.");
@@ -542,6 +556,20 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onExitToSite }) => {
 
         {/* Active Section Form */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
+          {cloudinaryConfigured === false && activeTab !== 'stats' && activeTab !== 'publish' && (
+            <div className="mb-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
+              <span>
+                <strong>Upload Cloudinary non configuré :</strong> ajoutez <code>CLOUDINARY_CLOUD_NAME</code>, <code>CLOUDINARY_API_KEY</code> et <code>CLOUDINARY_API_SECRET</code> dans Vercel pour activer l’envoi direct d’images et de vidéos.
+              </span>
+            </div>
+          )}
+          {activeTab === 'stats' && (
+            <StatsDashboard
+              analyticsConfigured={analyticsConfigured}
+              apiAvailable={apiAvailable}
+            />
+          )}
           {activeTab === 'general' && <GeneralEditor content={content} onChange={updateContent} />}
           {activeTab === 'navigation' && <NavigationEditor content={content} onChange={updateContent} />}
           {activeTab === 'hero' && <HeroEditor content={content} onChange={updateContent} />}
