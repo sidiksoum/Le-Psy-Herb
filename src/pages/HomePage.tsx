@@ -1,5 +1,6 @@
 import React from 'react';
 import { HeroCarousel } from '../components/HeroCarousel';
+import { VideoShowcaseSection } from '../components/VideoShowcaseSection';
 import { CabinetSection } from '../components/CabinetSection';
 import { PrestationsSection } from '../components/PrestationsSection';
 import { AppointmentWizard } from '../components/AppointmentWizard';
@@ -23,8 +24,13 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 01. Hero Carousel avec images clairement visibles sans voile bleu et background dégradé vert officiel */}
       <HeroCarousel onNavigateTo={onNavigateTo} />
 
-      {/* 02. Aperçu Cabinet dans le style de la carte de visite (fond vert dégradé & cartes blanches douces) */}
-      <div className="relative bg-psy-gradient py-6">
+      {/* 02. Courte vidéo de présentation des services dans un mockup mobile */}
+      <div className="relative bg-psy-gradient py-6 border-t border-white/20">
+        <VideoShowcaseSection onNavigateTo={onNavigateTo} />
+      </div>
+
+      {/* 03. Aperçu Cabinet dans le style de la carte de visite (fond vert dégradé & cartes blanches douces) */}
+      <div className="relative bg-psy-gradient py-6 border-t border-white/20">
         <CabinetSection />
         <div className="pb-10 text-center">
           <button
